@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Who Wants to Be a Topnotcher? - Philippine Licensure Arena</title>
+  <title>Who Wants to Be a Topnotcher? - SDGs in Early Childhood Education</title>
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D4AF37'><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D4AF37'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
 
   <style>
     :root {
-      --bg-stage: radial-gradient(circle at center, #23020b 0%, #080104 60%, #000000 100%);
-      --crimson: #80001C;
-      --crimson-glow: #e60033;
+      --bg-stage: radial-gradient(circle at center, #1b261b 0%, #06110a 60%, #000000 100%);
+      --crimson: #0f4c3a;
+      --crimson-glow: #10b981;
       --gold: #FFD700;
       --gold-dark: #B8860B;
       --gold-glow: rgba(255, 215, 0, 0.45);
-      --choice-blue: #0b152c;
-      --choice-border: #2563eb;
+      --choice-blue: #0b1c1c;
+      --choice-border: #059669;
       --text: #F8FAFC;
       --correct: #10B981;
       --wrong: #EF4444;
@@ -27,10 +27,10 @@
     body { background: var(--bg-stage); color: var(--text); min-height: 100vh; overflow-x: hidden; display: flex; flex-direction: column; }
 
     /* ========================================================
-       1. REGISTRATION & CATEGORY LOBBY (THRILL MUSIC)
+       1. REGISTRATION & CATEGORY LOBBY
        ======================================================== */
     #introOverlay {
-      position: fixed; inset: 0; z-index: 500; background: radial-gradient(circle at center, #380210 0%, #070003 85%);
+      position: fixed; inset: 0; z-index: 500; background: radial-gradient(circle at center, #063023 0%, #020d09 85%);
       display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center;
     }
     .intro-spotlight {
@@ -46,24 +46,24 @@
 
     .intro-title-box { position: relative; z-index: 10; margin-bottom: 1.2rem; }
     .intro-subtitle {
-      color: #F87171; font-size: 0.95rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
-      margin-bottom: 0.4rem; text-shadow: 0 0 10px rgba(248, 113, 113, 0.6);
+      color: #34D399; font-size: 0.95rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 0.4rem; text-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
     }
     .intro-main-title {
-      font-size: 2.7rem; font-weight: 900; color: var(--gold); text-transform: uppercase;
-      letter-spacing: 2px; line-height: 1.1; text-shadow: 0 0 25px var(--gold-glow), 0 0 50px rgba(255, 215, 0, 0.3);
+      font-size: 2.5rem; font-weight: 900; color: var(--gold); text-transform: uppercase;
+      letter-spacing: 2px; line-height: 1.15; text-shadow: 0 0 25px var(--gold-glow), 0 0 50px rgba(255, 215, 0, 0.3);
     }
 
     .lobby-card {
-      background: rgba(15, 23, 42, 0.9); border: 2px solid var(--gold); border-radius: 16px;
-      padding: 1.8rem; max-width: 480px; width: 100%; box-shadow: 0 0 40px rgba(255, 215, 0, 0.25);
+      background: rgba(15, 23, 42, 0.92); border: 2px solid var(--gold); border-radius: 16px;
+      padding: 1.6rem; max-width: 520px; width: 100%; box-shadow: 0 0 40px rgba(255, 215, 0, 0.25);
       position: relative; z-index: 10; backdrop-filter: blur(10px);
     }
 
     .audio-lobby-status {
       display: flex; align-items: center; justify-content: space-between;
       background: rgba(255, 215, 0, 0.1); border: 1px solid var(--gold-dark); border-radius: 20px;
-      padding: 0.45rem 1rem; margin-bottom: 1.2rem; font-size: 0.82rem; color: var(--gold); font-weight: 700;
+      padding: 0.45rem 1rem; margin-bottom: 1rem; font-size: 0.82rem; color: var(--gold); font-weight: 700;
     }
     .btn-audio-toggle {
       background: var(--gold); color: #000; border: none; padding: 0.25rem 0.75rem; border-radius: 12px;
@@ -72,33 +72,32 @@
 
     .lobby-input {
       width: 100%; padding: 0.85rem 1rem; border: 1.5px solid var(--gold-dark); border-radius: 8px;
-      background: #030712; color: #FFF; font-size: 1rem; font-weight: 600; margin-bottom: 1.2rem; outline: none;
+      background: #030712; color: #FFF; font-size: 1rem; font-weight: 600; margin-bottom: 1.1rem; outline: none;
     }
     .lobby-input:focus { border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
 
-    /* Category Selection Buttons */
     .category-label {
       font-size: 0.82rem; font-weight: 800; color: var(--gold); text-transform: uppercase;
       letter-spacing: 1px; margin-bottom: 0.5rem; text-align: left; display: block;
     }
     .category-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.1rem;
     }
     .category-card {
-      background: #0b1329; border: 2px solid #334155; border-radius: 10px; padding: 0.85rem 0.6rem;
+      background: #0d1e18; border: 2px solid #1e3a2f; border-radius: 10px; padding: 0.85rem 0.6rem;
       cursor: pointer; transition: all 0.2s; text-align: center;
     }
     .category-card:hover { border-color: var(--gold); transform: translateY(-2px); }
     .category-card.active {
-      background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+      background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
       border-color: var(--gold); box-shadow: 0 0 18px var(--gold-glow);
     }
     .category-card .icon { font-size: 1.4rem; display: block; margin-bottom: 0.2rem; }
     .category-card .title { font-weight: 800; font-size: 0.85rem; color: #FFF; }
-    .category-card .desc { font-size: 0.7rem; color: #94a3b8; margin-top: 2px; }
+    .category-card .desc { font-size: 0.7rem; color: #cbd5e1; margin-top: 3px; line-height: 1.3; }
 
     .peer-count-indicator {
-      font-size: 0.8rem; font-weight: 700; margin-bottom: 1.2rem;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 1.1rem;
       padding: 0.4rem 0.8rem; border-radius: 6px; background: rgba(0, 0, 0, 0.4);
     }
     .peer-count-indicator.multi { color: #34D399; border: 1px solid #059669; }
@@ -106,7 +105,7 @@
     
     .btn-intro-start {
       width: 100%; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #000; font-weight: 900; font-size: 1.1rem; border: none; padding: 1rem; border-radius: 10px;
+      color: #000; font-weight: 900; font-size: 1.1rem; border: none; padding: 0.95rem; border-radius: 10px;
       cursor: pointer; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 0 20px var(--gold-glow);
       transition: all 0.2s;
     }
@@ -117,10 +116,10 @@
        ======================================================== */
     header {
       padding: 0.6rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
-      background: rgba(0, 0, 0, 0.85); border-bottom: 2px solid var(--gold-dark); z-index: 100;
+      background: rgba(0, 0, 0, 0.9); border-bottom: 2px solid var(--gold-dark); z-index: 100;
     }
     .game-logo {
-      font-size: 1.1rem; font-weight: 900; color: var(--gold); text-transform: uppercase;
+      font-size: 1.05rem; font-weight: 900; color: var(--gold); text-transform: uppercase;
       letter-spacing: 1px; text-shadow: 0 0 10px var(--gold-glow);
     }
 
@@ -140,17 +139,16 @@
     }
     .btn-thrill-sound:hover { background: var(--gold); color: #000; }
 
-    /* Live Multi-Racer Ticker & Marathon Bar */
     .live-race-bar {
-      background: #090e1a; border-bottom: 1px solid #1e293b; padding: 0.4rem 1rem;
+      background: #071510; border-bottom: 1px solid #133a2a; padding: 0.4rem 1rem;
       display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; overflow-x: auto;
     }
     .race-track-avatars { display: flex; gap: 10px; align-items: center; }
     .racer-pill {
-      background: #1e293b; border: 1px solid #475569; padding: 0.2rem 0.6rem; border-radius: 12px;
+      background: #142e22; border: 1px solid #285d46; padding: 0.2rem 0.6rem; border-radius: 12px;
       font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-    .racer-pill.you { background: var(--crimson); border-color: var(--gold); color: var(--gold); }
+    .racer-pill.you { background: #064e3b; border-color: var(--gold); color: var(--gold); }
     .racer-pill.real { background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe; }
     .racer-pill.bot { background: #334155; border-color: #64748b; color: #94a3b8; font-style: italic; }
     .racer-pill.crowned { background: #065F46; border-color: #34D399; color: #34D399; }
@@ -165,15 +163,16 @@
 
     .level-indicator {
       background: rgba(0, 0, 0, 0.85); border: 2px solid var(--gold); border-radius: 30px;
-      padding: 0.35rem 1.3rem; font-size: 0.9rem; font-weight: 800; color: var(--gold);
-      margin-bottom: 1.2rem; text-shadow: 0 0 8px var(--gold-glow); box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+      padding: 0.35rem 1.3rem; font-size: 0.88rem; font-weight: 800; color: var(--gold);
+      margin-bottom: 1.1rem; text-shadow: 0 0 8px var(--gold-glow); box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+      text-align: center;
     }
 
     .question-wrapper { width: 100%; max-width: 860px; margin-bottom: 1.4rem; }
     .question-box {
-      background: linear-gradient(180deg, #111827 0%, #030712 100%);
+      background: linear-gradient(180deg, #091a13 0%, #030805 100%);
       border: 2px solid var(--gold); border-radius: 14px; padding: 1.5rem 2rem; text-align: center;
-      font-size: 1.15rem; font-weight: 600; line-height: 1.5; color: #FFFFFF;
+      font-size: 1.12rem; font-weight: 600; line-height: 1.55; color: #FFFFFF;
       box-shadow: 0 0 25px rgba(255, 215, 0, 0.15); min-height: 100px; display: flex;
       align-items: center; justify-content: center;
     }
@@ -183,17 +182,17 @@
     }
     @media (max-width: 720px) {
       .choices-grid { grid-template-columns: 1fr; gap: 0.7rem; }
-      .intro-main-title { font-size: 2rem; }
+      .intro-main-title { font-size: 1.9rem; }
     }
 
     .choice-btn {
-      background: linear-gradient(180deg, #0b152c 0%, #030814 100%);
-      border: 2px solid #3b82f6; border-radius: 12px; padding: 0.9rem 1.2rem; color: #FFF;
-      font-size: 0.95rem; font-weight: 600; cursor: pointer; text-align: left;
+      background: linear-gradient(180deg, #0b1c19 0%, #040e0c 100%);
+      border: 2px solid #059669; border-radius: 12px; padding: 0.9rem 1.2rem; color: #FFF;
+      font-size: 0.94rem; font-weight: 600; cursor: pointer; text-align: left;
       display: flex; align-items: center; gap: 10px; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .choice-btn:hover:not(:disabled) {
-      border-color: var(--gold); background: #1e293b; transform: translateY(-2px); box-shadow: 0 0 15px var(--gold-glow);
+      border-color: var(--gold); background: #13332c; transform: translateY(-2px); box-shadow: 0 0 15px var(--gold-glow);
     }
     .choice-btn .key { color: var(--gold); font-weight: 900; font-size: 1.1rem; min-width: 24px; }
     .choice-btn .label { flex: 1; }
@@ -222,17 +221,17 @@
        4. EXPLANATION OVERLAY (REAL PHOTOS + AUDIO)
        ======================================================== */
     .explanation-overlay {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); z-index: 200;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 200;
       display: flex; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(8px);
     }
     .explanation-card {
-      background: #0f172a; border: 2px solid var(--gold); border-radius: 16px;
+      background: #081a14; border: 2px solid var(--gold); border-radius: 16px;
       max-width: 660px; width: 100%; max-height: 90vh; overflow-y: auto;
       box-shadow: 0 0 35px rgba(255, 215, 0, 0.3); display: flex; flex-direction: column;
     }
     .explanation-header {
       padding: 0.9rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.3); background: rgba(0,0,0,0.5);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.3); background: rgba(0,0,0,0.6);
     }
     .photo-frame {
       width: 100%; height: 230px; position: relative; background: #000; overflow: hidden;
@@ -260,19 +259,19 @@
        ======================================================== */
     .ladder-drawer {
       position: fixed; top: 0; right: -360px; width: 340px; height: 100%;
-      background: #090d16; border-left: 2px solid var(--gold); padding: 1rem; z-index: 150;
+      background: #071510; border-left: 2px solid var(--gold); padding: 1rem; z-index: 150;
       transition: right 0.3s ease; display: flex; flex-direction: column;
     }
     .ladder-drawer.open { right: 0; }
     .ladder-item {
       display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0.6rem;
-      font-size: 0.8rem; font-weight: 700; border-radius: 6px; margin-bottom: 2px; color: #94a3b8;
+      font-size: 0.78rem; font-weight: 700; border-radius: 6px; margin-bottom: 2px; color: #94a3b8;
     }
     .ladder-item.milestone { color: #FFF; font-weight: 900; }
     .ladder-item.active { background: var(--selected); color: #000; font-weight: 900; }
     .ladder-item.cleared { color: var(--gold); }
     .ladder-opponents-tag {
-      font-size: 0.65rem; background: var(--crimson); color: white; padding: 0.1rem 0.35rem;
+      font-size: 0.65rem; background: #064e3b; color: white; padding: 0.1rem 0.35rem;
       border-radius: 10px; font-weight: 800; border: 1px solid var(--gold); margin-left: 4px;
     }
 
@@ -303,14 +302,14 @@
   <canvas id="confettiCanvas"></canvas>
 
   <!-- ========================================================
-       STAGE 1: REGISTRATION & CATEGORY LOBBY (THRILL MUSIC)
+       STAGE 1: REGISTRATION & CATEGORY LOBBY
        ======================================================== -->
   <div id="introOverlay">
     <div class="intro-spotlight"></div>
     <div class="intro-spotlight right"></div>
 
     <div class="intro-title-box">
-      <div class="intro-subtitle">👑 Professional Education Licensure Arena</div>
+      <div class="intro-subtitle">🌱 Early Childhood Education & Sustainable Development</div>
       <h1 class="intro-main-title">Who Wants to Be a<br><span style="color:#FFF;">Topnotcher?</span></h1>
     </div>
 
@@ -321,20 +320,20 @@
       </div>
 
       <!-- Examinee Name -->
-      <input type="text" id="playerNicknameInput" class="lobby-input" placeholder="Enter Full Name or Alias" value="Teacher Juan" />
+      <input type="text" id="playerNicknameInput" class="lobby-input" placeholder="Enter Full Name or Alias" value="Teacher Joy" />
 
       <!-- Category Selection Grid -->
-      <label class="category-label">Select Board Exam Track:</label>
+      <label class="category-label">Select ECE Licensure Track:</label>
       <div class="category-grid">
         <div class="category-card active" id="catCardProfEd" onclick="selectCategory('profed', event)">
-          <span class="icon">🏛️</span>
-          <div class="title">Professional Education</div>
-          <div class="desc">Laws, SBM, Philosophies & Teaching Methods</div>
+          <span class="icon">🌍</span>
+          <div class="title">17 SDGs in Early Childhood</div>
+          <div class="desc">Foundations & practical applications across all 17 Global Goals</div>
         </div>
         <div class="category-card" id="catCardGenEd" onclick="selectCategory('gened', event)">
-          <span class="icon">📚</span>
-          <div class="title">General Education</div>
-          <div class="desc">English, Math, Science & Philippine History</div>
+          <span class="icon">⭐</span>
+          <div class="title">Priority Triad & ECE Practices</div>
+          <div class="desc">Deep-dive on SDG 3 (Health), SDG 4 (Education) & SDG 5 (Gender)</div>
         </div>
       </div>
 
@@ -345,21 +344,21 @@
 
       <button class="btn-intro-start" onclick="startTopnotcherBattle()">Enter Battle Arena ⚡</button>
       <p style="font-size:0.75rem; color:#94a3b8; margin-top:0.8rem;">
-        Click anywhere to begin audio. If classmates connect, bots step aside automatically!
+        Click anywhere to activate voice & sound. If peers connect, bots yield immediately!
       </p>
     </div>
   </div>
 
   <!-- ========================================================
        STAGE 2: LIVE MULTIPLAYER GAME SCREEN
-       ======================================================== */ -->
+       ======================================================== -->
   <header>
     <div class="game-logo">Who Wants to Be a <span>Topnotcher</span></div>
     
     <div class="header-actions">
       <div class="lifelines">
         <button id="life5050" class="lifeline-btn" onclick="use5050()" title="50:50 Lifeline">50:50</button>
-        <button id="lifeEcho" class="lifeline-btn" onclick="useAskEcho()" title="Ask Teacher Echo AI">🤖</button>
+        <button id="lifeEcho" class="lifeline-btn" onclick="useAskEcho()" title="Ask Master ECE Mentor">🤖</button>
         <button id="lifePoll" class="lifeline-btn" onclick="useAudiencePoll()" title="PRC Audience Poll">👥</button>
       </div>
 
@@ -383,7 +382,7 @@
   <!-- Center Stage Arena -->
   <main class="game-stage">
     <div class="level-indicator" id="rankBadge">
-      RANK TIER 1 &bull; ₱1,000 (Pre-Service Student Intern)
+      RANK TIER 1 &bull; ₱1,000 (Early Childhood Pre-Service Intern)
     </div>
 
     <div class="question-wrapper">
@@ -408,7 +407,7 @@
 
   <!-- ========================================================
        STAGE 3: EXPLANATION SCREEN (REAL PHOTOS + AUDIO)
-       ======================================================== */ -->
+       ======================================================== -->
   <div id="explanationModal" class="explanation-overlay hidden">
     <div class="explanation-card">
       <div class="explanation-header">
@@ -417,15 +416,15 @@
       </div>
 
       <div class="photo-frame">
-        <img id="explanationPhoto" src="" alt="Real Pedagogical Photography" />
+        <img id="explanationPhoto" src="" alt="Early Childhood Pedagogical Photography" />
         <div class="photo-caption" id="explanationPhotoCaption">Pedagogical Concept</div>
       </div>
 
       <div class="explanation-content">
-        <span style="display:inline-block; background:var(--crimson); color:var(--gold); border:1px solid var(--gold); padding:0.2rem 0.6rem; border-radius:6px; font-size:0.75rem; font-weight:800;" id="explanationConceptTag">Domain</span>
+        <span style="display:inline-block; background:#064e3b; color:var(--gold); border:1px solid var(--gold); padding:0.2rem 0.6rem; border-radius:6px; font-size:0.75rem; font-weight:800;" id="explanationConceptTag">Domain</span>
         
         <div class="audio-narration-bar">
-          <span style="font-size:0.85rem; color:var(--gold); font-weight:700;">🔊 Teacher Echo Audio Explanation:</span>
+          <span style="font-size:0.85rem; color:var(--gold); font-weight:700;">🔊 Master ECE Mentor Audio Explanation:</span>
           <button style="background:var(--gold); border:none; padding:0.35rem 0.8rem; border-radius:20px; font-weight:800; cursor:pointer;" id="btnToggleSpeech" onclick="toggleAudioNarration()">▶ Listen</button>
         </div>
 
@@ -438,10 +437,10 @@
 
   <!-- ========================================================
        STAGE 4: PHILIPPINE RANK LADDER DRAWER
-       ======================================================== */ -->
+       ======================================================== -->
   <aside class="ladder-drawer" id="ladderDrawer">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
-      <h3 style="color:var(--gold); font-size:1rem;">🇵🇭 PHILIPPINE CAREER LADDER</h3>
+      <h3 style="color:var(--gold); font-size:1rem;">🇵🇭 ECE CAREER RANK LADDER</h3>
       <button onclick="toggleLadder()" style="background:none; border:none; color:#fff; font-size:1.2rem; cursor:pointer;">✕</button>
     </div>
     <div id="ladderList" style="flex:1; overflow-y:auto; display:flex; flex-direction:column-reverse;"></div>
@@ -449,12 +448,12 @@
 
   <!-- ========================================================
        STAGE 5: TOP 3 PODIUM CEREMONY SCREEN
-       ======================================================== */ -->
+       ======================================================== -->
   <div id="podiumModal" class="hidden">
-    <h1 style="color:var(--gold); font-size:2.4rem; text-shadow:0 0 20px var(--gold-glow); text-transform:uppercase;">
-      🏆 TOP 3 TOPNOTCHERS CROWNED!
+    <h1 style="color:var(--gold); font-size:2.3rem; text-shadow:0 0 20px var(--gold-glow); text-transform:uppercase;">
+      🏆 TOP 3 ECE TOPNOTCHERS CROWNED!
     </h1>
-    <p style="color:#E2E8F0; font-size:1.1rem; margin-top:0.4rem;">The Live Licensure Board Battle is Officially Concluded!</p>
+    <p style="color:#E2E8F0; font-size:1.05rem; margin-top:0.4rem;">The Live Licensure Board Battle is Officially Concluded!</p>
 
     <div class="podium-container">
       <div class="podium-pillar rank-2">
@@ -479,92 +478,489 @@
 
   <script>
     /* ========================================================
-       100% PHILIPPINE DEPD & PRC CAREER RANK LADDER (15 TIERS)
+       100% PHILIPPINE DEPED & PRC CAREER RANK LADDER (15 TIERS)
        ======================================================== */
     const philippineRankLadder = [
-      { level: 1, prize: "₱1,000", title: "Pre-Service Student Intern (BEEd/BSEd)", milestone: false },
-      { level: 2, prize: "₱2,000", title: "DepEd Para-Teacher (RA 9293)", milestone: false },
-      { level: 3, prize: "₱3,000", title: "Teacher I (Entry-Level DepEd)", milestone: false },
-      { level: 4, prize: "₱5,000", title: "Teacher II (DepEd SG 12)", milestone: false },
-      { level: 5, prize: "₱10,000", title: "✨ SAFE HAVEN: Teacher III (Proficient Teacher)", milestone: true },
-      { level: 6, prize: "₱20,000", title: "Teacher IV (Career Progression EO 174)", milestone: false },
-      { level: 7, prize: "₱40,000", title: "Master Teacher I (Highly Proficient)", milestone: false },
-      { level: 8, prize: "₱70,000", title: "Master Teacher II", milestone: false },
-      { level: 9, prize: "₱100,000", title: "Master Teacher III / Head Teacher", milestone: false },
-      { level: 10, prize: "₱150,000", title: "✨ SAFE HAVEN: School Principal I", milestone: true },
-      { level: 11, prize: "₱250,000", title: "Public Schools District Supervisor (PSDS)", milestone: false },
+      { level: 1, prize: "₱1,000", title: "Early Childhood Pre-Service Intern (BECEd)", milestone: false },
+      { level: 2, prize: "₱2,000", title: "Child Development Worker / Para-Teacher", milestone: false },
+      { level: 3, prize: "₱3,000", title: "Kindergarten Teacher I (Entry-Level DepEd)", milestone: false },
+      { level: 4, prize: "₱5,000", title: "Teacher II (Kindergarten / Primary SG 12)", milestone: false },
+      { level: 5, prize: "₱10,000", title: "✨ SAFE HAVEN: Teacher III (Proficient ECE Teacher)", milestone: true },
+      { level: 6, prize: "₱20,000", title: "Teacher IV (Early Years Specialist EO 174)", milestone: false },
+      { level: 7, prize: "₱40,000", title: "Master Teacher I (Highly Proficient ECE)", milestone: false },
+      { level: 8, prize: "₱70,000", title: "Master Teacher II (Curriculum Innovator)", milestone: false },
+      { level: 9, prize: "₱100,000", title: "Master Teacher III / Kindergarten Head Teacher", milestone: false },
+      { level: 10, prize: "₱150,000", title: "✨ SAFE HAVEN: Child Development Center Principal I", milestone: true },
+      { level: 11, prize: "₱250,000", title: "Public Schools District Supervisor (PSDS - Early Years)", milestone: false },
       { level: 12, prize: "₱400,000", title: "Schools Division Superintendent (SDS)", milestone: false },
-      { level: 13, prize: "₱600,000", title: "DepEd Regional Director (CESO Rank)", milestone: false },
+      { level: 13, prize: "₱600,000", title: "DepEd Regional Director / ECCD Council Officer", milestone: false },
       { level: 14, prize: "₱800,000", title: "PRC Board Top 10 National Ranker", milestone: false },
       { level: 15, prize: "₱1,000,000", title: "🏆 PRC NATIONAL RANK 1 BOARD TOPNOTCHER", milestone: true }
     ];
 
+    /* High-resolution photography mapped to early childhood and SDG themes */
     const domainPhotos = {
-      philosophy: {
-        url: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80",
-        caption: "Foundations of Education & Epistemological Philosophies"
+      poverty: {
+        url: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 1: Inclusive access ensuring children are never excluded by economic standing"
       },
-      community: {
-        url: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80",
-        caption: "Philippine School & Community Partnerships (DepEd Brigada Eskwela)"
+      nutrition: {
+        url: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 2: Cultivating healthy food choices and proper eating habits in early childhood"
       },
-      leadership: {
-        url: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
-        caption: "School-Based Management (RA 9155) & Instructional Leadership"
+      health: {
+        url: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 3: Fostering physical well-being, mental health, and hygiene routines in young learners"
       },
-      history: {
-        url: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80",
-        caption: "Philippine & World Historical Foundations"
+      education: {
+        url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 4: Inclusive, developmentally appropriate, and meaningful learning experiences for every child"
       },
-      science: {
-        url: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",
-        caption: "Biological & Physical Sciences (General Education)"
+      gender: {
+        url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 5: Equal participation, expression, and developmental opportunities for boys and girls"
       },
-      math: {
-        url: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80",
-        caption: "Mathematics, Logic & Quantitative Reasoning"
+      water: {
+        url: "https://images.unsplash.com/photo-1584634731339-252c581abfc5?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 6: Proper handwashing technique and responsible water conservation habits"
       },
-      language: {
-        url: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=900&q=80",
-        caption: "English & Filipino Literature and Linguistics"
+      energy: {
+        url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 7: Introducing energy-saving habits, such as switching off unnecessary classroom lights"
+      },
+      skills: {
+        url: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 8 & 9: Foundational communication, cooperation, creativity, and hands-on innovation"
+      },
+      equality: {
+        url: "https://images.unsplash.com/photo-1536640712-4d4c36ff0e4e?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 10: Embracing diverse backgrounds and abilities so every child feels accepted and valued"
+      },
+      environment: {
+        url: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80",
+        caption: "SDGs 11, 12, 13: Caring for surroundings, recycling, and active environmental stewardship"
+      },
+      nature: {
+        url: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80",
+        caption: "SDGs 14 & 15: Protecting aquatic life, trees, plants, animals, and terrestrial ecosystems"
+      },
+      peace: {
+        url: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 16: Cultivating kindness, honesty, fairness, and peaceful classroom conflict resolution"
+      },
+      partnership: {
+        url: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
+        caption: "SDG 17: Cohesive cooperation among teachers, parents, schools, government, and community"
       }
     };
 
     /* ========================================================
-       QUESTION REPOSITORIES: PROFED & GENED
+       QUESTION REPOSITORIES FOCUSED ON SDGS IN ECE
        ======================================================== */
+    // Track 1: Foundations across the 17 SDGs in Early Childhood
     const profEdBank = [
-      { stem: "Which form of violence occurs when someone uses threats and causes fear in an individual to gain control?", choices: ["Verbal abuse", "Psychological abuse", "Cultural violence", "Emotional violence"], ans: 1, concept: "Child Protection Policy", photoKey: "philosophy", rationale: "DepEd Child Protection Policy defines psychological abuse as intimidating or causing mental trauma to assert control." },
-      { stem: "Which annual DepEd program brings stakeholders together every May to prepare facilities prior to class opening?", choices: ["PTA General Assembly", "School Governing Council", "Brigada Eskwela", "Palarong Pambansa"], ans: 2, concept: "DepEd Alliances", photoKey: "community", rationale: "Brigada Eskwela (National Schools Maintenance Week) mobilizes parents, alumni, and civic partners every May." },
-      { stem: "Who is the most interested in transforming and improving the present status of a school organization?", choices: ["The authoritarian leader", "The laissez-faire leader", "The transformational leader", "The passive bureaucrat"], ans: 2, concept: "Organizational Leadership", photoKey: "leadership", rationale: "Transformational leaders challenge the status quo and inspire faculties to innovate and excel." },
-      { stem: "Is SBM (School-Based Management), if implemented properly under RA 9155, an effective partnership?", choices: ["Yes", "No", "Depends on school size only", "Depends on geographical region"], ans: 0, concept: "School-Based Management", photoKey: "leadership", rationale: "Yes, RA 9155 decentralizes governance directly to empower local school heads, teachers, and communities." },
-      { stem: "Teacher Q regards the student as a spiritual entity and part of the universal spiritual world. Teacher Q subscribes to:", choices: ["Idealism", "Realism", "Existentialism", "Pragmatism"], ans: 0, concept: "Western Philosophies", photoKey: "philosophy", rationale: "Idealism (Platonic philosophy) views the universe as fundamentally spiritual and ideas as enduring truth." },
-      { stem: "Who among the following believes that learning requires disciplined attention, regular homework, and respect for legitimate authority?", choices: ["Reconstructionist", "Essentialist", "Perennialist", "Progressivist"], ans: 1, concept: "Western Philosophies", photoKey: "philosophy", rationale: "Essentialism emphasizes core 3Rs academic discipline, prescribed curriculum, and teacher authority." },
-      { stem: "Teacher U emphasizes deep personal reflection on one's choices and commitments. Teacher U adheres to:", choices: ["Realism", "Existentialism", "Idealism", "Pragmatism"], ans: 1, concept: "Western Philosophies", photoKey: "philosophy", rationale: "Existentialism asserts that existence precedes essence; learners must freely define their own purpose." },
-      { stem: "In a vocational school, students are taught skills with direct practical consequences. Which epistemology aligns with this?", choices: ["Inquiry into the divine", "The mind and innate ideas", "The practical utility and consequences of knowledge", "Purely theoretical ontology"], ans: 2, concept: "Epistemology", photoKey: "philosophy", rationale: "Pragmatism (John Dewey) holds that knowledge is validated through practical action and experiential utility." },
-      { stem: "How do folkways differ from mores in sociological foundations of education?", choices: ["Folkways are legal statutes; mores are casual etiquette", "Folkways are repetitive conventions; mores carry strict moral significance", "Folkways are mandatory; mores are optional", "Folkways are religious dogmas"], ans: 1, concept: "Sociological Foundations", photoKey: "community", rationale: "Folkways govern customary conventions, while mores embody severe moral duties punishable by society." },
-      { stem: "According to Conflict Theory, what is the primary engine of social transformation?", choices: ["Institutional harmony", "Inequality and struggles for scarce power and resources", "Shared symbolic gestures", "Spiritual consensus"], ans: 1, concept: "Sociological Theories", photoKey: "history", rationale: "Conflict theory posits that societal evolution is sparked by friction between competing economic and social groups." }
+      {
+        stem: "In Early Childhood Education, how can teachers directly support SDG 1 (No Poverty)?",
+        choices: [
+          "By separating children into ability groups based on family income",
+          "By promoting equal access to learning opportunities and ensuring no child is excluded due to economic status",
+          "By requiring expensive preschool kits that disadvantaged parents must buy",
+          "By prioritizing learners whose parents can sponsor classroom renovations"
+        ],
+        ans: 1,
+        concept: "SDG 1: No Poverty",
+        photoKey: "poverty",
+        rationale: "In ECE, our primary response to SDG 1 is promoting equal access to early learning and ensuring that no child is marginalized or excluded because of their family's economic situation."
+      },
+      {
+        stem: "An early childhood teacher teaches children about healthy food choices and nutritious eating habits during snack time. Which SDG is being advanced?",
+        choices: [
+          "SDG 2: Zero Hunger",
+          "SDG 9: Industry, Innovation, and Infrastructure",
+          "SDG 7: Affordable and Clean Energy",
+          "SDG 14: Life Below Water"
+        ],
+        ans: 0,
+        concept: "SDG 2: Zero Hunger",
+        photoKey: "nutrition",
+        rationale: "SDG 2 (Zero Hunger) is addressed in early childhood classrooms by promoting proper nutrition, discussing healthy foods, and instilling nutritious dietary habits from an early age."
+      },
+      {
+        stem: "Promoting physical health, mental well-being, personal hygiene, and healthy daily routines among preschoolers is the cornerstone of which Sustainable Development Goal?",
+        choices: [
+          "SDG 1: No Poverty",
+          "SDG 3: Good Health and Well-Being",
+          "SDG 8: Decent Work and Economic Growth",
+          "SDG 11: Sustainable Cities and Communities"
+        ],
+        ans: 1,
+        concept: "SDG 3: Good Health and Well-Being",
+        photoKey: "health",
+        rationale: "SDG 3 focuses on Good Health and Well-Being. In ECE, this is practiced daily through physical motor play, supporting socio-emotional mental health, and teaching personal hygiene."
+      },
+      {
+        stem: "Why is SDG 4 (Quality Education) considered directly connected to the early childhood educator's profession?",
+        choices: [
+          "It mandates giving standardized paper-and-pencil tests to three-year-olds",
+          "It requires children to memorize high-school level formulas before kindergarten",
+          "It calls for providing inclusive, meaningful, and developmentally appropriate learning experiences for every child",
+          "It obligates early childhood centers to operate strictly as commercial businesses"
+        ],
+        ans: 2,
+        concept: "SDG 4: Quality Education",
+        photoKey: "education",
+        rationale: "SDG 4 is the heart of the teaching profession. For young learners, it requires delivering inclusive, meaningful, play-based, and developmentally appropriate learning experiences (DAP)."
+      },
+      {
+        stem: "Teacher Ana ensures that both boys and girls have equal opportunities to participate in block-building, express their thoughts, and lead songs. Which SDG is demonstrated?",
+        choices: [
+          "SDG 5: Gender Equality",
+          "SDG 7: Affordable and Clean Energy",
+          "SDG 12: Responsible Consumption",
+          "SDG 15: Life on Land"
+        ],
+        ans: 0,
+        concept: "SDG 5: Gender Equality",
+        photoKey: "gender",
+        rationale: "SDG 5 (Gender Equality) in ECE means dismantling rigid gender stereotypes by providing boys and girls equal opportunities to speak, lead, explore all learning centers, and develop their abilities."
+      },
+      {
+        stem: "Teaching preschool children proper handwashing steps and responsible, non-wasteful use of faucet water directly targets which goal?",
+        choices: [
+          "SDG 6: Clean Water and Sanitation",
+          "SDG 1: No Poverty",
+          "SDG 8: Decent Work and Economic Growth",
+          "SDG 16: Peace, Justice, and Strong Institutions"
+        ],
+        ans: 0,
+        concept: "SDG 6: Clean Water and Sanitation",
+        photoKey: "water",
+        rationale: "SDG 6 is practically introduced in early years through consistent hand hygiene before meals and after toileting, as well as instilling respect for clean water conservation."
+      },
+      {
+        stem: "When a kindergarten teacher appoints a classroom 'Energy Helper' to switch off lights and electric fans when leaving for the playground, which SDG is taught?",
+        choices: [
+          "SDG 4: Quality Education",
+          "SDG 7: Affordable and Clean Energy",
+          "SDG 10: Reduced Inequalities",
+          "SDG 14: Life Below Water"
+        ],
+        ans: 1,
+        concept: "SDG 7: Affordable and Clean Energy",
+        photoKey: "energy",
+        rationale: "Even at an early age, simple energy-saving habits like turning off unnecessary lights and equipment lay the foundational values for SDG 7 (Affordable and Clean Energy)."
+      },
+      {
+        stem: "How does early childhood education contribute to SDG 8 (Decent Work and Economic Growth)?",
+        choices: [
+          "By employing preschoolers in after-school factory tasks",
+          "By developing foundational abilities such as communication, cooperation, creativity, and problem-solving",
+          "By teaching four-year-olds complex stock market trading",
+          "By requiring early graduation into the labor force"
+        ],
+        ans: 1,
+        concept: "SDG 8: Decent Work and Economic Growth",
+        photoKey: "skills",
+        rationale: "ECE builds the long-term human foundation for future economic productivity by nurturing executive functioning, teamwork, creative problem-solving, and communication skills."
+      },
+      {
+        stem: "Allowing young children to explore materials freely, conduct simple experiments, invent constructions, and test hands-on solutions directly supports:",
+        choices: [
+          "SDG 2: Zero Hunger",
+          "SDG 6: Clean Water and Sanitation",
+          "SDG 9: Industry, Innovation, and Infrastructure",
+          "SDG 16: Peace, Justice, and Strong Institutions"
+        ],
+        ans: 2,
+        concept: "SDG 9: Industry, Innovation, and Infrastructure",
+        photoKey: "skills",
+        rationale: "SDG 9 encourages innovation and creative problem-solving. In early childhood, this thrives through open-ended exploration, sensory experiments, and hands-on tinker activities."
+      },
+      {
+        stem: "Which classroom practice aligns with SDG 10 (Reduced Inequalities)?",
+        choices: [
+          "Excluding children with physical disabilities from group playtime",
+          "Welcoming and embracing children from diverse socio-cultural backgrounds and diverse abilities so that all feel valued",
+          "Giving privileges only to children whose families speak the dominant language",
+          "Highlighting socio-economic disparities during parent assemblies"
+        ],
+        ans: 1,
+        concept: "SDG 10: Reduced Inequalities",
+        photoKey: "equality",
+        rationale: "SDG 10 reminds early childhood educators to embrace inclusive education, respecting children of all ethnicities, dialects, backgrounds, and varying developmental needs."
+      },
+      {
+        stem: "Teaching children to take care of classroom learning spaces, respect public playgrounds, and pick up litter contributes to:",
+        choices: [
+          "SDG 11: Sustainable Cities and Communities",
+          "SDG 5: Gender Equality",
+          "SDG 1: No Poverty",
+          "SDG 7: Affordable and Clean Energy"
+        ],
+        ans: 0,
+        concept: "SDG 11: Sustainable Cities and Communities",
+        photoKey: "environment",
+        rationale: "SDG 11 involves respecting shared spaces and public environments. Young learners practice this by tidying up learning centers and taking pride in their school community."
+      },
+      {
+        stem: "Introducing art activities that utilize recycled bottle caps, cardboard boxes, and scrap paper instead of buying plastic craft items embodies which SDG?",
+        choices: [
+          "SDG 3: Good Health and Well-Being",
+          "SDG 12: Responsible Consumption and Production",
+          "SDG 8: Decent Work and Economic Growth",
+          "SDG 4: Quality Education"
+        ],
+        ans: 1,
+        concept: "SDG 12: Responsible Consumption and Production",
+        photoKey: "environment",
+        rationale: "SDG 12 is realized through the 3Rs (Reduce, Reuse, Recycle) in the preschool classroom, helping children value repurposed materials and avoid unnecessary waste."
+      },
+      {
+        stem: "Developing environmental awareness by guiding children to care for nature, avoid throwing trash into canals, and learn how trees produce fresh air addresses:",
+        choices: [
+          "SDG 13: Climate Action",
+          "SDG 2: Zero Hunger",
+          "SDG 9: Industry, Innovation, and Infrastructure",
+          "SDG 5: Gender Equality"
+        ],
+        ans: 0,
+        concept: "SDG 13: Climate Action",
+        photoKey: "environment",
+        rationale: "SDG 13 (Climate Action) begins in early childhood by awakening wonder and stewardship toward nature, planting seeds, and learning that everyday habits affect the living planet."
+      },
+      {
+        stem: "Teaching kindergarteners that plastic wrappers thrown on the ground can wash into rivers and harm turtles and fishes aligns directly with which pair of ecological SDGs?",
+        choices: [
+          "SDG 1 & SDG 2",
+          "SDG 14 (Life Below Water) and SDG 15 (Life on Land)",
+          "SDG 6 & SDG 7",
+          "SDG 8 & SDG 9"
+        ],
+        ans: 1,
+        concept: "SDGs 14 & 15: Ecological Life",
+        photoKey: "nature",
+        rationale: "SDG 14 (Life Below Water) protects oceans, rivers, and aquatic animals, while SDG 15 (Life on Land) teaches respect for trees, plants, insects, and terrestrial habitats."
+      },
+      {
+        stem: "A preschool teacher guides two toddlers who are disputing over a toy to express their feelings calmly and take turns. Which SDG does this peaceful conflict resolution model?",
+        choices: [
+          "SDG 7: Affordable and Clean Energy",
+          "SDG 16: Peace, Justice, and Strong Institutions",
+          "SDG 12: Responsible Consumption",
+          "SDG 2: Zero Hunger"
+        ],
+        ans: 1,
+        concept: "SDG 16: Peace & Justice",
+        photoKey: "peace",
+        rationale: "SDG 16 promotes peaceful societies. Early childhood classrooms lay this moral groundwork through honesty, fairness, kindness, empathy, and constructive conflict resolution."
+      }
     ];
 
+    // Track 2: The Priority Triad (SDGs 3, 4, 5) & ECE Pedagogical Implementation
     const genEdBank = [
-      { stem: "'The pen is mightier than the sword.' Which figure of speech is demonstrated in this line?", choices: ["Metaphor", "Metonymy", "Synecdoche", "Personification"], ans: 1, concept: "English: Figures of Speech", photoKey: "language", rationale: "Metonymy replaces the name of a concept with that of something closely associated (pen for the written word; sword for military force)." },
-      { stem: "Sino ang tinaguriang 'Ama ng Balagtasan' at may-akda ng dakilang obrang 'Florante at Laura'?", choices: ["Jose Rizal", "Francisco Balagtas", "Andres Bonifacio", "Marcelo H. del Pilar"], ans: 1, concept: "Filipino: Panitikan", photoKey: "language", rationale: "Si Francisco 'Balagtas' Baltazar ang kinikilalang prinsipe ng mga manunulang Tagalog at may-akda ng Florante at Laura." },
-      { stem: "Which organelle is universally known as the 'powerhouse of the cell' due to ATP production?", choices: ["Nucleus", "Ribosome", "Mitochondria", "Endoplasmic Reticulum"], ans: 2, concept: "Science: Cellular Biology", photoKey: "science", rationale: "Mitochondria generate most of the cell's supply of adenosine triphosphate (ATP) through cellular respiration." },
-      { stem: "What is the Greatest Common Factor (GCF) of 24, 36, and 60?", choices: ["6", "8", "12", "18"], ans: 2, concept: "Mathematics: Number Theory", photoKey: "math", rationale: "The common factors of 24, 36, and 60 are 1, 2, 3, 4, 6, and 12. The greatest among them is 12." },
-      { stem: "Where did Andres Bonifacio and the Katipuneros tear their cedulas in open defiance of Spanish colonial rule in August 1896?", choices: ["Pugad Lawin", "Kawit, Cavite", "Tirad Pass", "Bagumbayan"], ans: 0, concept: "Social Science: Philippine History", photoKey: "history", rationale: "The historic 'Cry of Pugad Lawin' marked the formal launch of the Philippine Revolution through the tearing of cedulas." },
-      { stem: "If a shirt marked at ₱800 is offered at a 25% discount, what is the discounted purchase price?", choices: ["₱550", "₱600", "₱650", "₱700"], ans: 1, concept: "Mathematics: Percentage & Discount", photoKey: "math", rationale: "Discount = ₱800 × 0.25 = ₱200. Purchase price = ₱800 - ₱200 = ₱600." },
-      { stem: "Which ecological relationship describes two organisms living together where both mutually benefit?", choices: ["Commensalism", "Parasitism", "Mutualism", "Competition"], ans: 2, concept: "Science: Ecology", photoKey: "science", rationale: "Mutualism is an interspecies ecological interaction where both participating organisms derive physiological benefits." },
-      { stem: "Which novel authored by Dr. Jose Rizal is dedicated to the martyrdom of the three priests Gomez, Burgos, and Zamora (GOMBURZA)?", choices: ["Noli Me Tangere", "El Filibusterismo", "Mi Ultimo Adios", "A La Juventud Filipina"], ans: 1, concept: "Social Science: Rizal's Works", photoKey: "history", rationale: "El Filibusterismo (published in 1891 in Ghent) was solemnly dedicated by Dr. Jose Rizal to the memory of GOMBURZA." },
-      { stem: "Identify the part of speech of the underlined word: 'She spoke *very* eloquently during the senate hearing.'", choices: ["Adjective", "Adverb", "Conjunction", "Preposition"], ans: 1, concept: "English: Grammar & Structure", photoKey: "language", rationale: "'Very' is an intensifier adverb modifying another adverb ('eloquently')." },
-      { stem: "What is the primary atmospheric gas that constitutes approximately 78% of Earth's atmosphere by volume?", choices: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"], ans: 2, concept: "Science: Earth Science", photoKey: "science", rationale: "Earth's dry atmosphere is composed of approximately 78.08% nitrogen, 20.95% oxygen, and 0.93% argon." }
+      {
+        stem: "Among the 17 SDGs, which three goals have the strongest, most direct everyday relationship to Early Childhood Education?",
+        choices: [
+          "SDG 7 (Energy), SDG 9 (Industry), and SDG 11 (Cities)",
+          "SDG 3 (Good Health and Well-Being), SDG 4 (Quality Education), and SDG 5 (Gender Equality)",
+          "SDG 1 (No Poverty), SDG 8 (Decent Work), and SDG 12 (Consumption)",
+          "SDG 13 (Climate), SDG 14 (Water), and SDG 15 (Land)"
+        ],
+        ans: 1,
+        concept: "Priority Triad in ECE",
+        photoKey: "education",
+        rationale: "While all 17 SDGs connect to early learning, the pedagogical foundation of ECE focuses especially on SDG 3 (Health/Well-Being), SDG 4 (Quality Education), and SDG 5 (Gender Equality)."
+      },
+      {
+        stem: "Under SDG 3 (Good Health and Well-Being), why is nurturing emotional well-being just as vital as physical checkups for young children?",
+        choices: [
+          "Because brain architecture and early learning are intrinsically intertwined with emotional safety and secure attachments",
+          "Because emotional health guarantees immediate fluency in reading",
+          "Because preschool centers can eliminate all outdoor motor activities",
+          "Because children must learn to suppress their sadness at all costs"
+        ],
+        ans: 0,
+        concept: "SDG 3: Health & Well-Being",
+        photoKey: "health",
+        rationale: "SDG 3 embraces holistic well-being. Modern neurodevelopment proves that toxic stress impairs cognitive growth, making a emotionally safe and nurturing climate indispensable."
+      },
+      {
+        stem: "Which pedagogical practice best demonstrates SDG 4 (Quality Education) in a Kindergarten classroom?",
+        choices: [
+          "Forcing children to sit silently for 4 hours filling in photocopied worksheets",
+          "Play-based learning, inquiry corners, storytelling, and developmentally appropriate physical manipulation",
+          "Administering penalizing letter grades (A to F) to 4-year-olds",
+          "Excluding slow learners from circle time to maintain high class averages"
+        ],
+        ans: 1,
+        concept: "SDG 4: Quality Education",
+        photoKey: "education",
+        rationale: "Quality early education (SDG 4) is characterized by play-based, hands-on, and developmentally appropriate practices (DAP) that respect each child's individual pace."
+      },
+      {
+        stem: "When assigning classroom helper duties, Teacher Leo asks only boys to carry chairs and only girls to sweep the floor. Does this support SDG 5 (Gender Equality)?",
+        choices: [
+          "Yes, because physical strength is strictly biologically predetermined",
+          "No, because tasks should be offered equally without reinforcing restrictive gender roles or stereotypes",
+          "Yes, because it prepares children for historical societal duties",
+          "Yes, as long as the girls receive higher stickers"
+        ],
+        ans: 1,
+        concept: "SDG 5: Gender Equality",
+        photoKey: "gender",
+        rationale: "SDG 5 requires educators to avoid reinforcing gender bias. Both boys and girls should have equal chances to tidy, organize, lead line-ups, and engage in physical and nurturing tasks."
+      },
+      {
+        stem: "Achieving sustainable development in early childhood education requires active cooperation between teachers, parents, local barangay health units, and community leaders. Which SDG highlights this synergy?",
+        choices: [
+          "SDG 17: Partnerships for the Goals",
+          "SDG 4: Quality Education",
+          "SDG 8: Decent Work and Economic Growth",
+          "SDG 6: Clean Water and Sanitation"
+        ],
+        ans: 0,
+        concept: "SDG 17: Partnerships",
+        photoKey: "partnership",
+        rationale: "SDG 17 (Partnerships for the Goals) emphasizes that the holistic development of young children cannot occur in isolation—it demands robust collaboration among home, school, and community."
+      },
+      {
+        stem: "A school organizes a daily tooth-brushing and supervised soap handwashing routine after outdoor playtime. Which two SDGs are actively combined?",
+        choices: [
+          "SDG 3 (Good Health & Well-Being) and SDG 6 (Clean Water and Sanitation)",
+          "SDG 1 (No Poverty) and SDG 11 (Sustainable Cities)",
+          "SDG 7 (Clean Energy) and SDG 9 (Infrastructure)",
+          "SDG 14 (Life Below Water) and SDG 16 (Peace & Justice)"
+        ],
+        ans: 0,
+        concept: "SDGs 3 & 6: Health & Sanitation",
+        photoKey: "water",
+        rationale: "Supervised hygiene practices build individual wellness (SDG 3) while demonstrating the sanitary and responsible application of clean water (SDG 6)."
+      },
+      {
+        stem: "During dramatic socio-dramatic play, a boy chooses to play with dolls in the kitchen center. According to the principles of SDG 5, how should the teacher respond?",
+        choices: [
+          "Take the doll away and redirect him to the toy cars immediately",
+          "Encourage and support his nurturing play, validating that caregiving is a universal human skill for all genders",
+          "Call his parents to report non-conforming behavior",
+          "Remind the class that only girls are allowed in the home living corner"
+        ],
+        ans: 1,
+        concept: "SDG 5: Gender Equality",
+        photoKey: "gender",
+        rationale: "In ECE, SDG 5 promotes inclusive play where children freely choose roles—such as caregiving, building, or cooking—without facing ridicule or gender-based restrictions."
+      },
+      {
+        stem: "When early childhood centers welcome children with developmental delays into inclusive regular classrooms with differentiated support, they are fulfilling:",
+        choices: [
+          "SDG 4 (Quality Education) and SDG 10 (Reduced Inequalities)",
+          "SDG 7 (Affordable Energy)",
+          "SDG 12 (Responsible Consumption)",
+          "SDG 14 (Life Below Water)"
+        ],
+        ans: 0,
+        concept: "SDGs 4 & 10: Inclusive Education",
+        photoKey: "equality",
+        rationale: "Inclusive education provides quality early learning for all children (SDG 4) while dismantling discriminatory barriers based on physical or cognitive ability (SDG 10)."
+      },
+      {
+        stem: "How does conducting regular feeding programs and teaching nutrition in child development centers connect SDG 1, SDG 2, and SDG 3?",
+        choices: [
+          "They only serve as promotional opportunities for political candidates",
+          "They reduce poverty-related hunger barriers, nourish the physical brain, and foster positive growth and well-being",
+          "They replace the need for academic learning completely",
+          "They are unrelated to early childhood development"
+        ],
+        ans: 1,
+        concept: "SDGs 1, 2, 3: Holistic Nourishment",
+        photoKey: "nutrition",
+        rationale: "Nutrition (SDG 2) breaks the cycle of economic deprivation (SDG 1) and directly fuels physiological, neurological, and emotional well-being (SDG 3)."
+      },
+      {
+        stem: "Preschoolers planting tomato seedlings in school pots and learning to water them daily helps foster an early connection with:",
+        choices: [
+          "SDG 15: Life on Land",
+          "SDG 9: Industry and Infrastructure",
+          "SDG 8: Decent Work",
+          "SDG 1: No Poverty"
+        ],
+        ans: 0,
+        concept: "SDG 15: Life on Land",
+        photoKey: "nature",
+        rationale: "Gardening activities teach young children empathy and care toward living plants, soil ecosystems, and biodiversity (SDG 15: Life on Land)."
+      },
+      {
+        stem: "A teacher sets up a 'Peace Table' where children take turns holding a 'talking stone' to solve playground misunderstandings. This reinforces:",
+        choices: [
+          "SDG 16: Peace, Justice, and Strong Institutions",
+          "SDG 7: Clean Energy",
+          "SDG 14: Life Below Water",
+          "SDG 11: Sustainable Cities"
+        ],
+        ans: 0,
+        concept: "SDG 16: Peaceful Classrooms",
+        photoKey: "peace",
+        rationale: "A Peace Table teaches respectful dialogue, emotional regulation, and fair turn-taking, forming early seeds for justice and strong communal harmony (SDG 16)."
+      },
+      {
+        stem: "Which of the following is an example of SDG 12 (Responsible Consumption) inside an early childhood learning environment?",
+        choices: [
+          "Using disposable styrofoam plates every single day for snacks",
+          "Repurposing plastic egg cartons for sorting counters and recycling cardboard for puppet theater",
+          "Buying single-use plastic toys that break after one day",
+          "Discarding unused clean paper straight into the burn bin"
+        ],
+        ans: 1,
+        concept: "SDG 12: Responsible Consumption",
+        photoKey: "environment",
+        rationale: "Reusing clean household materials for manipulatives models responsible consumption and demonstrates resourcefulness to young learners."
+      },
+      {
+        stem: "Developing a young child's foundational ability to communicate, share materials, and cooperate in small groups sets the stage for which long-term goal?",
+        choices: [
+          "SDG 8: Decent Work and Economic Growth",
+          "SDG 14: Life Below Water",
+          "SDG 6: Clean Water and Sanitation",
+          "SDG 7: Affordable Energy"
+        ],
+        ans: 0,
+        concept: "SDG 8: Foundational Competencies",
+        photoKey: "skills",
+        rationale: "Social-emotional competence, collaboration, and verbal clarity built during early childhood are core foundational capacities for lifelong professional and economic participation (SDG 8)."
+      },
+      {
+        stem: "Why are parental involvement and home-school partnerships essential in achieving SDG 4 in Early Childhood?",
+        choices: [
+          "Because parents can do all the teacher's grading and administrative paperwork",
+          "Because learning in early childhood is continuous; consistency between home and school reinforces positive developmental outcomes",
+          "Because parents must be charged daily entrance fees",
+          "Because early education only takes place at home, never in school"
+        ],
+        ans: 1,
+        concept: "SDG 4 & 17: School-Home Synergy",
+        photoKey: "partnership",
+        rationale: "Young children thrive when the home and learning center form a coherent partnership (SDG 17), providing consistent emotional security and developmental continuity (SDG 4)."
+      },
+      {
+        stem: "What is the ultimate takeaway of connecting the 17 Sustainable Development Goals to Early Childhood Education?",
+        choices: [
+          "The SDGs are strictly for high-level political delegates and have no place in preschool",
+          "Even the simplest classroom routines, activities, and values in early childhood actively shape responsible, empathetic global citizens",
+          "Preschoolers should only memorize the goal numbers without practical application",
+          "The goals only apply to elementary and high school curricula"
+        ],
+        ans: 1,
+        concept: "SDGs in ECE Philosophy",
+        photoKey: "education",
+        rationale: "As highlighted in the lecture, even simple classroom practices—sharing, handwashing, recycling, respect, and inclusive play—lay the foundational bedrock for all 17 Sustainable Development Goals."
+      }
     ];
 
     /* ========================================================
-       STATE, PEER DISCOVERY & CATEGORY SELECTION
+       STATE, MULTIPLAYER SYNC & LOGIC
        ======================================================== */
     const myPlayerId = "player_" + Math.random().toString(36).substring(2, 9);
-    let playerName = "Teacher Juan";
-    let selectedCategory = "profed"; // 'profed' or 'gened'
+    let playerName = "Teacher Joy";
+    let selectedCategory = "profed";
     let currentTierIndex = 0;
     let activeQuestion = null;
     let isChoiceLocked = false;
@@ -572,9 +968,9 @@
 
     const realPeers = new Map();
     const artificialBots = [
-      { id: "bot_1", name: "Bot Dela Cruz", tier: 0, isCrowned: false, isBot: true },
-      { id: "bot_2", name: "Bot Santos", tier: 0, isCrowned: false, isBot: true },
-      { id: "bot_3", name: "Bot Reyes", tier: 0, isCrowned: false, isBot: true }
+      { id: "bot_1", name: "Teacher Santos", tier: 0, isCrowned: false, isBot: true },
+      { id: "bot_2", name: "Teacher Dela Cruz", tier: 0, isCrowned: false, isBot: true },
+      { id: "bot_3", name: "Teacher Reyes", tier: 0, isCrowned: false, isBot: true }
     ];
 
     let channel = null;
@@ -629,10 +1025,9 @@
       document.getElementById("catCardGenEd").classList.toggle("active", cat === "gened");
     }
 
-    // Tense cinematic game show rhythm: Sub-bass heartbeat + ticking clock
     function startLobbyThrillMusic() {
       if (isLobbyAudioMuted) return;
-      const bassNotes = [65.41, 65.41, 77.78, 65.41, 58.27, 65.41]; // C2 drone with minor inflections
+      const bassNotes = [65.41, 65.41, 77.78, 65.41, 58.27, 65.41];
       let step = 0;
 
       lobbyMusicTimer = setInterval(() => {
@@ -642,17 +1037,13 @@
         }
 
         const now = audioCtx.currentTime;
-
-        // 1. Heavy Heartbeat Sub-Kick (Lub-dub)
         playHeartbeatSub(now, 55, 0.22);
         if (step % 2 === 0) {
           playHeartbeatSub(now + 0.2, 50, 0.16);
         }
 
-        // 2. Menacing Clock Tick (Short noise / high-sine transient)
         playClockTick(now + 0.45);
 
-        // 3. Dark Synth Bass Drone
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         osc.type = "sawtooth";
@@ -705,14 +1096,14 @@
       const utterPhrase = () => {
         if (isLobbyAudioMuted || !document.getElementById("introOverlay") || document.getElementById("introOverlay").classList.contains("hidden")) return;
         speechSynth.cancel();
-        const utterance = new SpeechSynthesisUtterance("Who wants to be a topnotcher!");
+        const utterance = new SpeechSynthesisUtterance("Who wants to be a topnotcher in Early Childhood Education!");
         utterance.rate = 1.0;
-        utterance.pitch = 1.2;
+        utterance.pitch = 1.15;
         speechSynth.speak(utterance);
       };
 
       setTimeout(utterPhrase, 800);
-      lobbyVoiceTimer = setInterval(utterPhrase, 6500);
+      lobbyVoiceTimer = setInterval(utterPhrase, 7000);
     }
 
     function stopLobbyMusicAndVoice() {
@@ -721,13 +1112,11 @@
       speechSynth.cancel();
     }
 
-    // In-game ambient suspense thrill heartbeat
     function startInGameThrillEngine() {
       if (isInGameThrillMuted) return;
       if (inGameThrillTimer) clearInterval(inGameThrillTimer);
 
       let step = 0;
-      // Heartbeat quickens as higher ladder tiers are reached
       const intervalMs = Math.max(380, 680 - (currentTierIndex * 20));
 
       inGameThrillTimer = setInterval(() => {
@@ -738,9 +1127,8 @@
         playHeartbeatSub(now + 0.18, 48, 0.12);
         playClockTick(now + 0.35);
 
-        // Low ambient drone
         if (step % 4 === 0) {
-          playTone(130.81, 1.2, "sine", 0.04); // C3 suspense hum
+          playTone(130.81, 1.2, "sine", 0.04);
         }
         step++;
       }, intervalMs);
@@ -762,7 +1150,6 @@
       }
     }
 
-    // Rising pitch lock-in tension riser
     function playLockInRiser() {
       const now = audioCtx.currentTime;
       const riser = audioCtx.createOscillator();
@@ -770,7 +1157,7 @@
 
       riser.type = "sawtooth";
       riser.frequency.setValueAtTime(220, now);
-      riser.frequency.exponentialRampToValueAtTime(587.33, now + 1.1); // Tension rise from A3 to D5
+      riser.frequency.exponentialRampToValueAtTime(587.33, now + 1.1);
 
       gain.gain.setValueAtTime(0.12, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
@@ -851,10 +1238,10 @@
       if (realCount > 0) {
         const names = Array.from(realPeers.values()).map(p => p.name).join(", ");
         ind.className = "peer-count-indicator multi";
-        ind.innerHTML = `👥 <strong>${realCount} Real Classmate(s) Online:</strong> ${names}<br><span style="font-size:0.75rem; color:#A7F3D0;">(No artificial bots. Competing strictly with peers!)</span>`;
+        ind.innerHTML = `👥 <strong>${realCount} Real Classmate(s) Online:</strong> ${names}<br><span style="font-size:0.75rem; color:#A7F3D0;">(Competing strictly with real teachers!)</span>`;
       } else {
         ind.className = "peer-count-indicator solo";
-        ind.innerHTML = `👤 <strong>Solo Player Detected.</strong><br><span style="font-size:0.75rem; color:#FDE68A;">(Simulated examinee bots will practice with you until a classmate connects)</span>`;
+        ind.innerHTML = `👤 <strong>Solo Player Detected.</strong><br><span style="font-size:0.75rem; color:#FDE68A;">(Simulated examinee bots will challenge you until a colleague joins)</span>`;
       }
     }
 
@@ -961,7 +1348,7 @@
       activeQuestion = bank[currentTierIndex % bank.length];
       const tier = philippineRankLadder[currentTierIndex];
 
-      const trackTitle = (selectedCategory === "gened") ? "General Education" : "Professional Education";
+      const trackTitle = (selectedCategory === "gened") ? "SDGs 3, 4, 5 Triad Focus" : "17 SDGs Early Childhood Track";
       document.getElementById("rankBadge").innerHTML = `
         RANK TIER ${tier.level} OF 15 &bull; <strong style="color:#FFF;">${tier.prize}</strong> (${trackTitle})
       `;
@@ -984,7 +1371,6 @@
       isChoiceLocked = true;
       playTone(440, 0.25, "triangle", 0.15);
 
-      // Play dramatic 1.2s lock-in tension riser
       playLockInRiser();
 
       const btn = document.getElementById(`btnChoice${idx}`);
@@ -1009,12 +1395,11 @@
       }, 1200);
     }
 
-    /* EXPLANATION SCREEN WITH REAL PHOTOS + AUDIO */
     function showExplanationModal(isRight) {
       stopInGameThrillEngine();
       const modal = document.getElementById("explanationModal");
       const tier = philippineRankLadder[currentTierIndex];
-      const photo = domainPhotos[activeQuestion.photoKey] || domainPhotos.philosophy;
+      const photo = domainPhotos[activeQuestion.photoKey] || domainPhotos.education;
 
       const pill = document.getElementById("explanationOutcomePill");
       pill.style.background = isRight ? "#065F46" : "#7F1D1D";
@@ -1024,11 +1409,11 @@
       document.getElementById("explanationPrizeWon").textContent = isRight ? `${tier.prize} REACHED` : "SAFE HAVEN FALLBACK";
       document.getElementById("explanationPhoto").src = photo.url;
       document.getElementById("explanationPhotoCaption").textContent = photo.caption;
-      document.getElementById("explanationConceptTag").textContent = `Domain: ${activeQuestion.concept}`;
+      document.getElementById("explanationConceptTag").textContent = `ECE Domain: ${activeQuestion.concept}`;
       
       document.getElementById("explanationText").innerHTML = `
         <p><strong>Correct Answer:</strong> ${activeQuestion.choices[activeQuestion.ans]}</p>
-        <p style="margin-top:0.6rem;"><strong>💡 PRC Board Exam Rationalization:</strong><br>${activeQuestion.rationale}</p>
+        <p style="margin-top:0.6rem;"><strong>💡 ECE Pedagogical Rationalization:</strong><br>${activeQuestion.rationale}</p>
       `;
 
       const nextBtn = document.getElementById("btnModalNext");
@@ -1086,7 +1471,6 @@
       }
     }
 
-    /* BOT ADVANCEMENT (ONLY APPLIES IF REAL PEERS == 0) */
     function startArtificialBotLoop() {
       setInterval(() => {
         if (realPeers.size > 0 || top3Winners.length >= 3) return;
@@ -1122,9 +1506,9 @@
       top3Winners.push(name);
 
       if (top3Winners.length === 1) {
-        alert(`🚨 FIRST PLACE: ${name} HAS WON ₱1,000,000 & RANK 1! 2 PODIUM SLOTS REMAIN!`);
+        alert(`🚨 FIRST PLACE: ${name} HAS CLINCHED ₱1,000,000 & RANK 1! 2 PODIUM SPOTS REMAIN!`);
       } else if (top3Winners.length === 2) {
-        alert(`🚨 SECOND PLACE: ${name} HAS CLINCHED 2ND PLACE! ONLY 1 TOPNOTCHER SPOT LEFT!`);
+        alert(`🚨 SECOND PLACE: ${name} HAS TAKEN 2ND PLACE! ONLY 1 TOPNOTCHER SPOT LEFT!`);
       } else if (top3Winners.length >= 3) {
         triggerGrandPodiumCeremony();
       }
@@ -1159,7 +1543,7 @@
       const pieces = Array.from({ length: 140 }).map(() => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height - canvas.height,
-        color: ['#FFD700', '#F87171', '#34D399', '#60A5FA'][Math.floor(Math.random() * 4)],
+        color: ['#FFD700', '#10B981', '#34D399', '#60A5FA'][Math.floor(Math.random() * 4)],
         size: Math.random() * 8 + 4,
         speed: Math.random() * 4 + 2
       }));
@@ -1206,13 +1590,13 @@
     function useAskEcho() {
       playTone(850, 0.25);
       document.getElementById("lifeEcho").disabled = true;
-      alert(`🤖 Teacher Echo says: "Analyze the root principle of ${activeQuestion.concept}. Be cautious with choice ${activeQuestion.choices[(activeQuestion.ans + 1) % 4]}!"`);
+      alert(`🤖 Master ECE Mentor says: "Reflect on how ${activeQuestion.concept} connects to classroom practices and child development. Be mindful of choice ${activeQuestion.choices[(activeQuestion.ans + 1) % 4]}!"`);
     }
 
     function useAudiencePoll() {
       playTone(900, 0.25);
       document.getElementById("lifePoll").disabled = true;
-      alert(`👥 PRC Audience Survey:\n\nChoice A: ${activeQuestion.ans === 0 ? '66%' : '11%'}\nChoice B: ${activeQuestion.ans === 1 ? '66%' : '13%'}\nChoice C: ${activeQuestion.ans === 2 ? '66%' : '12%'}\nChoice D: ${activeQuestion.ans === 3 ? '66%' : '8%'}`);
+      alert(`👥 PRC ECE Panel Survey:\n\nChoice A: ${activeQuestion.ans === 0 ? '68%' : '10%'}\nChoice B: ${activeQuestion.ans === 1 ? '68%' : '12%'}\nChoice C: ${activeQuestion.ans === 2 ? '68%' : '11%'}\nChoice D: ${activeQuestion.ans === 3 ? '68%' : '9%'}`);
     }
 
     function toggleLadder() {

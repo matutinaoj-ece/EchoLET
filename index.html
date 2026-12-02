@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Digital Quiz Bee</title>
-
   <script src="/socket.io/socket.io.js"></script>
 
   <style>
@@ -48,7 +47,7 @@
     }
 
     button {
-      border: none;
+      border: 0;
       background: #4f46e5;
       color: white;
       font-weight: bold;
@@ -56,7 +55,7 @@
     }
 
     button:hover {
-      opacity: 0.85;
+      opacity: 0.86;
     }
 
     button:disabled {
@@ -77,40 +76,11 @@
     }
 
     .room-code {
-      font-size: 42px;
-      font-weight: bold;
-      letter-spacing: 10px;
-      text-align: center;
       color: #4f46e5;
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-
-    .team {
-      padding: 16px;
-      border: 3px solid #c7d2fe;
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .team.locked {
-      background: #fff7ed;
-      border-color: #f59e0b;
-    }
-
-    .score {
-      font-size: 34px;
+      font-size: 40px;
       font-weight: bold;
-    }
-
-    .choices {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      letter-spacing: 8px;
+      text-align: center;
     }
 
     .question {
@@ -119,6 +89,45 @@
       background: #eef2ff;
       border-radius: 12px;
       font-size: 20px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .team-card {
+      padding: 16px;
+      border: 2px solid #c7d2fe;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .team-card.answered {
+      border-color: #f59e0b;
+      background: #fff7ed;
+    }
+
+    .team-code {
+      padding: 8px;
+      background: #eef2ff;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .score {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
     }
 
     .error {
@@ -139,70 +148,73 @@
       }
 
       .room-code {
-        font-size: 34px;
+        font-size: 32px;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
+  <main class="container">
     <h1>🏆 Digital Quiz Bee</h1>
 
     <section id="home" class="card">
       <h2>Choose Mode</h2>
-
       <button id="hostButton">Create Host Room</button>
 
       <hr>
 
-      <h3>Join as a Team</h3>
+      <h3>Join as a team</h3>
 
       <input
-        id="codeInput"
+        id="roomCodeInput"
         maxlength="6"
         inputmode="numeric"
-        placeholder="6-digit room code">
+        placeholder="Room code">
 
       <input
-        id="teamInput"
-        maxlength="30"
-        placeholder="Team name">
+        id="teamCodeInput"
+        maxlength="6"
+        inputmode="numeric"
+        placeholder="Your team's private code">
 
-      <button id="joinButton">Join Room</button>
-
+      <button id="joinButton">Join Game</button>
       <p id="joinError" class="error"></p>
     </section>
 
     <section id="host" class="card hidden">
       <h2>Host Dashboard</h2>
-
-      <p>Give this code to every team:</p>
-
+      <p>Share the room code with all teams:</p>
       <div id="roomCode" class="room-code"></div>
 
-      <button id="startButton">Start Quiz</button>
+      <hr>
+
+      <h3>Create team codes</h3>
+      <p>Create one team here, then give that team its private code.</p>
+
+      <input
+        id="newTeamName"
+        maxlength="30"
+        placeholder="Team name">
+
+      <button id="createTeamButton">Create Team and Code</button>
+      <p id="hostMessage" class="error"></p>
 
       <div id="hostQuestion" class="question">
-        Waiting for teams to join...
+        Create at least two teams, then start the quiz.
       </div>
 
-      <button id="revealButton" class="hidden">
-        Reveal Correct Answer
-      </button>
+      <button id="startButton">Start Quiz</button>
+      <button id="revealButton" class="hidden">Reveal Correct Answer</button>
+      <button id="nextButton" class="hidden">Next Question</button>
 
-      <button id="nextButton" class="hidden">
-        Next Question
-      </button>
-
-      <h3>Live Team Results</h3>
+      <h3>Teams and live answers</h3>
       <div id="teamGrid" class="team-grid"></div>
     </section>
 
     <section id="player" class="card hidden">
       <h2 id="playerTeam"></h2>
-      <p id="playerStatus">Waiting for the host...</p>
-
+      <p id="playerStatus">Waiting for the host to start...</p>
       <div id="playerQuestion" class="question"></div>
       <div id="choices" class="choices"></div>
     </section>
@@ -211,7 +223,7 @@
       <h2>🏁 Quiz Finished</h2>
       <div id="ranking"></div>
     </section>
-  </div>
+  </main>
 
   <script>
     const socket = io();
@@ -236,13 +248,38 @@
       document.getElementById("roomCode").textContent = code;
     });
 
-    document.getElementById("joinButton").onclick = () => {
-      const code = document.getElementById("codeInput").value.trim();
-      const teamName = document.getElementById("teamInput").value.trim();
+    document.getElementById("createTeamButton").onclick = () => {
+      const teamName = document.getElementById("newTeamName").value.trim();
+      document.getElementById("hostMessage").textContent = "";
 
-      socket.emit("join-room", {
-        code,
+      socket.emit("create-team", {
+        roomCode,
         teamName
+      });
+    };
+
+    socket.on("team-created", team => {
+      document.getElementById("newTeamName").value = "";
+      document.getElementById("hostMessage").textContent =
+        `Created ${team.name}. Give them team code ${team.accessCode}.`;
+    });
+
+    socket.on("host-error", message => {
+      document.getElementById("hostMessage").textContent = message;
+    });
+
+    document.getElementById("joinButton").onclick = () => {
+      const roomCode =
+        document.getElementById("roomCodeInput").value.trim();
+
+      const teamCode =
+        document.getElementById("teamCodeInput").value.trim();
+
+      document.getElementById("joinError").textContent = "";
+
+      socket.emit("join-team", {
+        roomCode,
+        teamCode
       });
     };
 
@@ -250,13 +287,13 @@
       document.getElementById("joinError").textContent = message;
     });
 
-    socket.on("join-success", data => {
-      roomCode = data.code;
+    socket.on("team-joined", data => {
+      roomCode = data.roomCode;
       home.classList.add("hidden");
       playerScreen.classList.remove("hidden");
 
       document.getElementById("playerTeam").textContent =
-        `${data.teamName} — Room ${data.code}`;
+        `${data.teamName} — You are connected as this team`;
     });
 
     document.getElementById("startButton").onclick = () => {
@@ -279,6 +316,12 @@
         room.started
       );
 
+      document.getElementById("createTeamButton").disabled =
+        room.started;
+
+      document.getElementById("newTeamName").disabled =
+        room.started;
+
       document.getElementById("revealButton").classList.toggle(
         "hidden",
         !room.started || room.revealed || room.finished
@@ -286,7 +329,7 @@
 
       document.getElementById("nextButton").classList.toggle(
         "hidden",
-        !room.revealed
+        !room.revealed || room.finished
       );
 
       if (room.question) {
@@ -300,19 +343,20 @@
       grid.innerHTML = "";
 
       room.teams.forEach(team => {
-        let status = "Waiting";
+        let answerStatus = team.connected ? "Connected; waiting for answer" : "Not connected";
 
         if (team.answer !== null) {
-          status =
-            "Answer: " +
-            String.fromCharCode(65 + team.answer);
+          answerStatus =
+            "Answer: " + String.fromCharCode(65 + team.answer);
         }
 
         grid.innerHTML += `
-          <div class="team ${team.locked ? "locked" : ""}">
+          <div class="team-card ${team.locked ? "answered" : ""}">
             <h3>${escapeHtml(team.name)}</h3>
-            <div class="score">${team.score}</div>
-            <p>${status}</p>
+            <p>Private team code:</p>
+            <div class="team-code">${escapeHtml(team.accessCode)}</div>
+            <div class="score">${team.score} points</div>
+            <p>${answerStatus}</p>
           </div>
         `;
       });
@@ -320,7 +364,7 @@
 
     socket.on("new-question", data => {
       document.getElementById("playerStatus").textContent =
-        `Question ${data.questionIndex + 1}`;
+        `Question ${data.questionIndex + 1}: choose one answer`;
 
       document.getElementById("playerQuestion").textContent =
         data.question.question;
@@ -332,13 +376,11 @@
         const button = document.createElement("button");
 
         button.textContent =
-          String.fromCharCode(65 + index) +
-          ". " +
-          choice;
+          `${String.fromCharCode(65 + index)}. ${choice}`;
 
         button.onclick = () => {
           socket.emit("submit-answer", {
-            code: roomCode,
+            roomCode,
             answer: index
           });
 
@@ -353,38 +395,35 @@
 
     socket.on("answer-locked", () => {
       document.getElementById("playerStatus").textContent =
-        "Answer locked. Waiting for the host...";
+        "Your team's answer is locked. Wait for the host.";
     });
 
     socket.on("answer-revealed", data => {
-      const choices =
-        document.getElementById("choices").children;
+      [...document.getElementById("choices").children]
+        .forEach((button, index) => {
+          button.disabled = true;
 
-      [...choices].forEach((button, index) => {
-        button.disabled = true;
-
-        if (index === data.correct) {
-          button.classList.add("correct");
-        } else {
-          button.classList.add("wrong");
-        }
-      });
+          if (index === data.correctAnswer) {
+            button.classList.add("correct");
+          } else {
+            button.classList.add("wrong");
+          }
+        });
 
       document.getElementById("playerStatus").textContent =
-        "The correct answer has been revealed.";
+        "The host revealed the correct answer.";
     });
 
-    socket.on("game-finished", ranking => {
+    socket.on("game-finished", rankings => {
       playerScreen.classList.add("hidden");
       finishedScreen.classList.remove("hidden");
 
-      let html = "<h3>Final Rankings</h3>";
+      let html = "<h3>Final standings</h3>";
 
-      ranking.forEach((team, index) => {
+      rankings.forEach((team, index) => {
         html += `
           <div class="ranking">
-            ${index + 1}. ${escapeHtml(team.name)}
-            — ${team.score} point${team.score === 1 ? "" : "s"}
+            ${index + 1}. ${escapeHtml(team.name)} — ${team.score} points
           </div>
         `;
       });
@@ -393,7 +432,7 @@
     });
 
     socket.on("host-disconnected", () => {
-      alert("The host disconnected.");
+      alert("The host disconnected. The room has ended.");
       location.reload();
     });
 
@@ -401,7 +440,9 @@
       return String(value)
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;");
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
     }
   </script>
 </body>

@@ -1,1606 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Who Wants to Be a Topnotcher? - SDGs in Early Childhood Education</title>
-
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D4AF37'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Quiz Bee</title>
   <style>
     :root {
-      --bg-stage: radial-gradient(circle at center, #1b261b 0%, #06110a 60%, #000000 100%);
-      --crimson: #0f4c3a;
-      --crimson-glow: #10b981;
-      --gold: #FFD700;
-      --gold-dark: #B8860B;
-      --gold-glow: rgba(255, 215, 0, 0.45);
-      --choice-blue: #0b1c1c;
-      --choice-border: #059669;
-      --text: #F8FAFC;
-      --correct: #10B981;
-      --wrong: #EF4444;
-      --selected: #F59E0B;
+      --primary: #4f46e5;
+      --secondary: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --background: #eef2ff;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
-    body { background: var(--bg-stage); color: var(--text); min-height: 100vh; overflow-x: hidden; display: flex; flex-direction: column; }
+    * { box-sizing: border-box; }
 
-    /* ========================================================
-       1. REGISTRATION & CATEGORY LOBBY
-       ======================================================== */
-    #introOverlay {
-      position: fixed; inset: 0; z-index: 500; background: radial-gradient(circle at center, #063023 0%, #020d09 85%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center;
-    }
-    .intro-spotlight {
-      position: absolute; top: -60px; width: 340px; height: 650px;
-      background: radial-gradient(ellipse at top, rgba(255, 215, 0, 0.22) 0%, transparent 70%);
-      transform: rotate(-25deg); pointer-events: none; animation: sweep 6s infinite alternate ease-in-out;
-    }
-    .intro-spotlight.right { right: 8%; transform: rotate(25deg); animation-delay: -3s; }
-    @keyframes sweep {
-      0% { transform: rotate(-35deg) scaleX(0.85); }
-      100% { transform: rotate(35deg) scaleX(1.15); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: #1e1b4b;
     }
 
-    .intro-title-box { position: relative; z-index: 10; margin-bottom: 1.2rem; }
-    .intro-subtitle {
-      color: #34D399; font-size: 0.95rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
-      margin-bottom: 0.4rem; text-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
-    }
-    .intro-main-title {
-      font-size: 2.5rem; font-weight: 900; color: var(--gold); text-transform: uppercase;
-      letter-spacing: 2px; line-height: 1.15; text-shadow: 0 0 25px var(--gold-glow), 0 0 50px rgba(255, 215, 0, 0.3);
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 24px;
     }
 
-    .lobby-card {
-      background: rgba(15, 23, 42, 0.92); border: 2px solid var(--gold); border-radius: 16px;
-      padding: 1.6rem; max-width: 520px; width: 100%; box-shadow: 0 0 40px rgba(255, 215, 0, 0.25);
-      position: relative; z-index: 10; backdrop-filter: blur(10px);
+    h1, h2, h3 { margin-top: 0; }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 30px rgba(30, 27, 75, 0.12);
     }
 
-    .audio-lobby-status {
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255, 215, 0, 0.1); border: 1px solid var(--gold-dark); border-radius: 20px;
-      padding: 0.45rem 1rem; margin-bottom: 1rem; font-size: 0.82rem; color: var(--gold); font-weight: 700;
-    }
-    .btn-audio-toggle {
-      background: var(--gold); color: #000; border: none; padding: 0.25rem 0.75rem; border-radius: 12px;
-      font-weight: 800; font-size: 0.75rem; cursor: pointer;
+    input, button {
+      font: inherit;
+      padding: 12px;
+      border-radius: 8px;
     }
 
-    .lobby-input {
-      width: 100%; padding: 0.85rem 1rem; border: 1.5px solid var(--gold-dark); border-radius: 8px;
-      background: #030712; color: #FFF; font-size: 1rem; font-weight: 600; margin-bottom: 1.1rem; outline: none;
-    }
-    .lobby-input:focus { border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
-
-    .category-label {
-      font-size: 0.82rem; font-weight: 800; color: var(--gold); text-transform: uppercase;
-      letter-spacing: 1px; margin-bottom: 0.5rem; text-align: left; display: block;
-    }
-    .category-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.1rem;
-    }
-    .category-card {
-      background: #0d1e18; border: 2px solid #1e3a2f; border-radius: 10px; padding: 0.85rem 0.6rem;
-      cursor: pointer; transition: all 0.2s; text-align: center;
-    }
-    .category-card:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .category-card.active {
-      background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
-      border-color: var(--gold); box-shadow: 0 0 18px var(--gold-glow);
-    }
-    .category-card .icon { font-size: 1.4rem; display: block; margin-bottom: 0.2rem; }
-    .category-card .title { font-weight: 800; font-size: 0.85rem; color: #FFF; }
-    .category-card .desc { font-size: 0.7rem; color: #cbd5e1; margin-top: 3px; line-height: 1.3; }
-
-    .peer-count-indicator {
-      font-size: 0.8rem; font-weight: 700; margin-bottom: 1.1rem;
-      padding: 0.4rem 0.8rem; border-radius: 6px; background: rgba(0, 0, 0, 0.4);
-    }
-    .peer-count-indicator.multi { color: #34D399; border: 1px solid #059669; }
-    .peer-count-indicator.solo { color: #FBBF24; border: 1px solid #D97706; }
-    
-    .btn-intro-start {
-      width: 100%; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #000; font-weight: 900; font-size: 1.1rem; border: none; padding: 0.95rem; border-radius: 10px;
-      cursor: pointer; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 0 20px var(--gold-glow);
-      transition: all 0.2s;
-    }
-    .btn-intro-start:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
-
-    /* ========================================================
-       2. LIVE ARENA HEADER & SIMULTANEOUS TRACKER HUD
-       ======================================================== */
-    header {
-      padding: 0.6rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
-      background: rgba(0, 0, 0, 0.9); border-bottom: 2px solid var(--gold-dark); z-index: 100;
-    }
-    .game-logo {
-      font-size: 1.05rem; font-weight: 900; color: var(--gold); text-transform: uppercase;
-      letter-spacing: 1px; text-shadow: 0 0 10px var(--gold-glow);
+    input {
+      width: 100%;
+      border: 1px solid #c7d2fe;
+      margin: 6px 0;
     }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .lifelines { display: flex; gap: 6px; }
-    .lifeline-btn {
-      width: 40px; height: 35px; border-radius: 50%; background: #0f172a; border: 2px solid var(--gold);
-      color: var(--gold); font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .lifeline-btn:hover:not(:disabled) { background: var(--gold); color: #000; transform: scale(1.08); }
-    .lifeline-btn:disabled { opacity: 0.35; border-color: #64748b; color: #64748b; cursor: not-allowed; text-decoration: line-through; }
-
-    .btn-thrill-sound {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--gold-dark); color: var(--gold);
-      padding: 0.35rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
-    }
-    .btn-thrill-sound:hover { background: var(--gold); color: #000; }
-
-    .live-race-bar {
-      background: #071510; border-bottom: 1px solid #133a2a; padding: 0.4rem 1rem;
-      display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; overflow-x: auto;
-    }
-    .race-track-avatars { display: flex; gap: 10px; align-items: center; }
-    .racer-pill {
-      background: #142e22; border: 1px solid #285d46; padding: 0.2rem 0.6rem; border-radius: 12px;
-      font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap;
-    }
-    .racer-pill.you { background: #064e3b; border-color: var(--gold); color: var(--gold); }
-    .racer-pill.real { background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe; }
-    .racer-pill.bot { background: #334155; border-color: #64748b; color: #94a3b8; font-style: italic; }
-    .racer-pill.crowned { background: #065F46; border-color: #34D399; color: #34D399; }
-
-    /* ========================================================
-       3. GAMEPLAY SCREEN (QUESTION & CHOICES)
-       ======================================================== */
-    .game-stage {
-      flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
-      max-width: 960px; width: 100%; margin: 0 auto; padding: 1rem; position: relative;
+    button {
+      border: none;
+      cursor: pointer;
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
     }
 
-    .level-indicator {
-      background: rgba(0, 0, 0, 0.85); border: 2px solid var(--gold); border-radius: 30px;
-      padding: 0.35rem 1.3rem; font-size: 0.88rem; font-weight: 800; color: var(--gold);
-      margin-bottom: 1.1rem; text-shadow: 0 0 8px var(--gold-glow); box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+    button:hover { opacity: 0.85; }
+
+    button.secondary { background: var(--secondary); }
+
+    button.danger { background: var(--danger); }
+
+    .hidden { display: none; }
+
+    .team-input {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    .team-input button {
+      background: #ef4444;
+      margin-bottom: 6px;
+    }
+
+    #teamsGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .team-card {
+      border: 3px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 16px;
       text-align: center;
     }
 
-    .question-wrapper { width: 100%; max-width: 860px; margin-bottom: 1.4rem; }
-    .question-box {
-      background: linear-gradient(180deg, #091a13 0%, #030805 100%);
-      border: 2px solid var(--gold); border-radius: 14px; padding: 1.5rem 2rem; text-align: center;
-      font-size: 1.12rem; font-weight: 600; line-height: 1.55; color: #FFFFFF;
-      box-shadow: 0 0 25px rgba(255, 215, 0, 0.15); min-height: 100px; display: flex;
-      align-items: center; justify-content: center;
+    .team-card.locked {
+      border-color: #94a3b8;
+      background: #f8fafc;
     }
 
-    .choices-grid {
-      width: 100%; max-width: 860px; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;
-    }
-    @media (max-width: 720px) {
-      .choices-grid { grid-template-columns: 1fr; gap: 0.7rem; }
-      .intro-main-title { font-size: 1.9rem; }
+    .team-card.correct {
+      border-color: var(--success);
+      background: #dcfce7;
     }
 
-    .choice-btn {
-      background: linear-gradient(180deg, #0b1c19 0%, #040e0c 100%);
-      border: 2px solid #059669; border-radius: 12px; padding: 0.9rem 1.2rem; color: #FFF;
-      font-size: 0.94rem; font-weight: 600; cursor: pointer; text-align: left;
-      display: flex; align-items: center; gap: 10px; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .choice-btn:hover:not(:disabled) {
-      border-color: var(--gold); background: #13332c; transform: translateY(-2px); box-shadow: 0 0 15px var(--gold-glow);
-    }
-    .choice-btn .key { color: var(--gold); font-weight: 900; font-size: 1.1rem; min-width: 24px; }
-    .choice-btn .label { flex: 1; }
-
-    .choice-btn.selected {
-      background: var(--selected) !important; border-color: #FFF !important; color: #000 !important;
-      animation: pulseSelection 0.4s infinite alternate;
-    }
-    .choice-btn.selected .key { color: #000 !important; }
-    .choice-btn.correct {
-      background: linear-gradient(180deg, #059669 0%, #047857 100%) !important;
-      border-color: #34D399 !important; color: #FFF !important; box-shadow: 0 0 25px rgba(16, 185, 129, 0.7) !important;
-    }
-    .choice-btn.wrong {
-      background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%) !important;
-      border-color: #F87171 !important; color: #FFF !important; box-shadow: 0 0 25px rgba(239, 68, 68, 0.7) !important;
-    }
-    .choice-btn.eliminated { opacity: 0.2; pointer-events: none; text-decoration: line-through; }
-
-    @keyframes pulseSelection {
-      from { transform: scale(1); }
-      to { transform: scale(1.02); }
+    .team-card.wrong {
+      border-color: var(--danger);
+      background: #fee2e2;
     }
 
-    /* ========================================================
-       4. EXPLANATION OVERLAY (REAL PHOTOS + AUDIO)
-       ======================================================== */
-    .explanation-overlay {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 200;
-      display: flex; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(8px);
-    }
-    .explanation-card {
-      background: #081a14; border: 2px solid var(--gold); border-radius: 16px;
-      max-width: 660px; width: 100%; max-height: 90vh; overflow-y: auto;
-      box-shadow: 0 0 35px rgba(255, 215, 0, 0.3); display: flex; flex-direction: column;
-    }
-    .explanation-header {
-      padding: 0.9rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.3); background: rgba(0,0,0,0.6);
-    }
-    .photo-frame {
-      width: 100%; height: 230px; position: relative; background: #000; overflow: hidden;
-      border-bottom: 2px solid var(--gold-dark);
-    }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-caption {
-      position: absolute; bottom: 0; left: 0; right: 0; padding: 0.4rem 0.8rem;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.95)); font-size: 0.8rem; color: #E2E8F0;
-    }
-    .explanation-content { padding: 1.2rem; }
-    .audio-narration-bar {
-      display: flex; align-items: center; justify-content: space-between; background: rgba(255, 215, 0, 0.08);
-      border: 1px solid var(--gold); border-radius: 8px; padding: 0.6rem 0.9rem; margin: 0.8rem 0;
+    .score {
+      font-size: 32px;
+      font-weight: bold;
     }
 
-    .btn-continue {
-      width: 100%; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #000; font-weight: 900; font-size: 1.05rem; border: none; padding: 0.9rem; border-radius: 8px;
-      cursor: pointer; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
     }
 
-    /* ========================================================
-       5. PHILIPPINE RANK LADDER DRAWER
-       ======================================================== */
-    .ladder-drawer {
-      position: fixed; top: 0; right: -360px; width: 340px; height: 100%;
-      background: #071510; border-left: 2px solid var(--gold); padding: 1rem; z-index: 150;
-      transition: right 0.3s ease; display: flex; flex-direction: column;
-    }
-    .ladder-drawer.open { right: 0; }
-    .ladder-item {
-      display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0.6rem;
-      font-size: 0.78rem; font-weight: 700; border-radius: 6px; margin-bottom: 2px; color: #94a3b8;
-    }
-    .ladder-item.milestone { color: #FFF; font-weight: 900; }
-    .ladder-item.active { background: var(--selected); color: #000; font-weight: 900; }
-    .ladder-item.cleared { color: var(--gold); }
-    .ladder-opponents-tag {
-      font-size: 0.65rem; background: #064e3b; color: white; padding: 0.1rem 0.35rem;
-      border-radius: 10px; font-weight: 800; border: 1px solid var(--gold); margin-left: 4px;
+    .answer {
+      padding: 18px;
+      background: #eef2ff;
+      color: #1e1b4b;
+      text-align: left;
     }
 
-    /* ========================================================
-       6. TOP 3 PODIUM CEREMONY SCREEN
-       ======================================================== */
-    #podiumModal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 600;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center;
+    .answer.selected {
+      outline: 4px solid var(--secondary);
     }
-    .podium-container {
-      display: flex; align-items: flex-end; justify-content: center; gap: 15px; margin: 2rem 0; width: 100%; max-width: 500px;
-    }
-    .podium-pillar {
-      flex: 1; border-radius: 10px 10px 0 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: flex-end; padding-bottom: 1rem; font-weight: 900; color: #000;
-    }
-    .podium-pillar.rank-1 { height: 190px; background: linear-gradient(180deg, #FDE047 0%, #CA8A04 100%); order: 2; }
-    .podium-pillar.rank-2 { height: 140px; background: linear-gradient(180deg, #E2E8F0 0%, #94A3B8 100%); order: 1; }
-    .podium-pillar.rank-3 { height: 110px; background: linear-gradient(180deg, #FDBA74 0%, #C2410C 100%); order: 3; }
 
-    canvas#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 610; }
-    .hidden { display: none !important; }
+    .answer.correct-answer {
+      background: var(--success);
+      color: white;
+    }
+
+    .answer.wrong-answer {
+      background: var(--danger);
+      color: white;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #timer {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--danger);
+    }
+
+    .progress {
+      color: #64748b;
+    }
+
+    @media (max-width: 600px) {
+      .answers { grid-template-columns: 1fr; }
+      .top-bar { flex-direction: column; align-items: start; }
+    }
   </style>
 </head>
-<body onclick="ensureLobbyAudioStarted()">
 
-  <canvas id="confettiCanvas"></canvas>
+<body>
+  <div class="container">
+    <h1>🏆 Digital Quiz Bee</h1>
 
-  <!-- ========================================================
-       STAGE 1: REGISTRATION & CATEGORY LOBBY
-       ======================================================== -->
-  <div id="introOverlay">
-    <div class="intro-spotlight"></div>
-    <div class="intro-spotlight right"></div>
+    <section id="setupScreen" class="card">
+      <h2>Set Up Teams</h2>
+      <div id="teamInputs"></div>
 
-    <div class="intro-title-box">
-      <div class="intro-subtitle">🌱 Early Childhood Education & Sustainable Development</div>
-      <h1 class="intro-main-title">Who Wants to Be a<br><span style="color:#FFF;">Topnotcher?</span></h1>
-    </div>
+      <button id="addTeamButton" type="button">+ Add Team</button>
+      <br><br>
 
-    <div class="lobby-card">
-      <div class="audio-lobby-status">
-        <span id="audioStatusText">🔊 Thrill Theme & Voice Active</span>
-        <button class="btn-audio-toggle" id="btnAudioToggle" onclick="toggleLobbyAudio(event)">Mute Audio</button>
-      </div>
+      <label for="timeLimit">Answer time (seconds):</label>
+      <input id="timeLimit" type="number" value="30" min="5" max="120">
 
-      <!-- Examinee Name -->
-      <input type="text" id="playerNicknameInput" class="lobby-input" placeholder="Enter Full Name or Alias" value="Teacher Joy" />
+      <br><br>
+      <button id="startButton" type="button">Start Quiz</button>
+    </section>
 
-      <!-- Category Selection Grid -->
-      <label class="category-label">Select ECE Licensure Track:</label>
-      <div class="category-grid">
-        <div class="category-card active" id="catCardProfEd" onclick="selectCategory('profed', event)">
-          <span class="icon">🌍</span>
-          <div class="title">17 SDGs in Early Childhood</div>
-          <div class="desc">Foundations & practical applications across all 17 Global Goals</div>
-        </div>
-        <div class="category-card" id="catCardGenEd" onclick="selectCategory('gened', event)">
-          <span class="icon">⭐</span>
-          <div class="title">Priority Triad & ECE Practices</div>
-          <div class="desc">Deep-dive on SDG 3 (Health), SDG 4 (Education) & SDG 5 (Gender)</div>
-        </div>
-      </div>
-
-      <!-- Dynamic Peer/Bot Indicator -->
-      <div id="peerCountIndicator" class="peer-count-indicator solo">
-        🔍 Detecting classmates on network...
-      </div>
-
-      <button class="btn-intro-start" onclick="startTopnotcherBattle()">Enter Battle Arena ⚡</button>
-      <p style="font-size:0.75rem; color:#94a3b8; margin-top:0.8rem;">
-        Click anywhere to activate voice & sound. If peers connect, bots yield immediately!
-      </p>
-    </div>
-  </div>
-
-  <!-- ========================================================
-       STAGE 2: LIVE MULTIPLAYER GAME SCREEN
-       ======================================================== -->
-  <header>
-    <div class="game-logo">Who Wants to Be a <span>Topnotcher</span></div>
-    
-    <div class="header-actions">
-      <div class="lifelines">
-        <button id="life5050" class="lifeline-btn" onclick="use5050()" title="50:50 Lifeline">50:50</button>
-        <button id="lifeEcho" class="lifeline-btn" onclick="useAskEcho()" title="Ask Master ECE Mentor">🤖</button>
-        <button id="lifePoll" class="lifeline-btn" onclick="useAudiencePoll()" title="PRC Audience Poll">👥</button>
-      </div>
-
-      <button class="btn-thrill-sound" id="btnInGameSound" onclick="toggleInGameThrillMusic()">🎵 Thrill Music: ON</button>
-
-      <button style="background:none; border:1px solid var(--gold); color:var(--gold); padding:0.35rem 0.75rem; border-radius:20px; font-weight:700; font-size:0.78rem; cursor:pointer;" onclick="toggleLadder()">
-        🇵🇭 Ladder
-      </button>
-    </div>
-  </header>
-
-  <!-- Live Multi-Racer Status Bar -->
-  <div class="live-race-bar">
-    <div style="font-weight:800; color:var(--gold); display:flex; align-items:center; gap:6px;">
-      <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10B981; animation:pulseSelection 1s infinite alternate;"></span>
-      LIVE EXAMINEE TRACKER:
-    </div>
-    <div class="race-track-avatars" id="liveRaceAvatars"></div>
-  </div>
-
-  <!-- Center Stage Arena -->
-  <main class="game-stage">
-    <div class="level-indicator" id="rankBadge">
-      RANK TIER 1 &bull; ₱1,000 (Early Childhood Pre-Service Intern)
-    </div>
-
-    <div class="question-wrapper">
-      <div class="question-box" id="questionStem">Loading question...</div>
-    </div>
-
-    <div class="choices-grid">
-      <button class="choice-btn" id="btnChoice0" onclick="chooseAnswer(0)">
-        <span class="key">A:</span> <span class="label" id="labelChoice0">...</span>
-      </button>
-      <button class="choice-btn" id="btnChoice1" onclick="chooseAnswer(1)">
-        <span class="key">B:</span> <span class="label" id="labelChoice1">...</span>
-      </button>
-      <button class="choice-btn" id="btnChoice2" onclick="chooseAnswer(2)">
-        <span class="key">C:</span> <span class="label" id="labelChoice2">...</span>
-      </button>
-      <button class="choice-btn" id="btnChoice3" onclick="chooseAnswer(3)">
-        <span class="key">D:</span> <span class="label" id="labelChoice3">...</span>
-      </button>
-    </div>
-  </main>
-
-  <!-- ========================================================
-       STAGE 3: EXPLANATION SCREEN (REAL PHOTOS + AUDIO)
-       ======================================================== -->
-  <div id="explanationModal" class="explanation-overlay hidden">
-    <div class="explanation-card">
-      <div class="explanation-header">
-        <span id="explanationOutcomePill" style="font-weight:900; font-size:0.85rem; padding:0.25rem 0.75rem; border-radius:20px; text-transform:uppercase;">CORRECT</span>
-        <span id="explanationPrizeWon" style="color:var(--gold); font-weight:800; font-size:0.9rem;">₱1,000</span>
-      </div>
-
-      <div class="photo-frame">
-        <img id="explanationPhoto" src="" alt="Early Childhood Pedagogical Photography" />
-        <div class="photo-caption" id="explanationPhotoCaption">Pedagogical Concept</div>
-      </div>
-
-      <div class="explanation-content">
-        <span style="display:inline-block; background:#064e3b; color:var(--gold); border:1px solid var(--gold); padding:0.2rem 0.6rem; border-radius:6px; font-size:0.75rem; font-weight:800;" id="explanationConceptTag">Domain</span>
-        
-        <div class="audio-narration-bar">
-          <span style="font-size:0.85rem; color:var(--gold); font-weight:700;">🔊 Master ECE Mentor Audio Explanation:</span>
-          <button style="background:var(--gold); border:none; padding:0.35rem 0.8rem; border-radius:20px; font-weight:800; cursor:pointer;" id="btnToggleSpeech" onclick="toggleAudioNarration()">▶ Listen</button>
+    <section id="quizScreen" class="hidden">
+      <div class="card">
+        <div class="top-bar">
+          <span id="progress" class="progress"></span>
+          <span id="timer">30</span>
         </div>
 
-        <div style="font-size:0.95rem; line-height:1.6; color:#E2E8F0; margin-bottom:1.2rem;" id="explanationText"></div>
+        <h2 id="questionText"></h2>
+        <div id="answers" class="answers"></div>
 
-        <button class="btn-continue" id="btnModalNext" onclick="nextQuestion()">Advance in Ranking →</button>
+        <br>
+        <button id="revealButton" type="button">Reveal Answer</button>
+        <button id="nextButton" type="button" class="secondary hidden">Next Question</button>
       </div>
-    </div>
-  </div>
 
-  <!-- ========================================================
-       STAGE 4: PHILIPPINE RANK LADDER DRAWER
-       ======================================================== -->
-  <aside class="ladder-drawer" id="ladderDrawer">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
-      <h3 style="color:var(--gold); font-size:1rem;">🇵🇭 ECE CAREER RANK LADDER</h3>
-      <button onclick="toggleLadder()" style="background:none; border:none; color:#fff; font-size:1.2rem; cursor:pointer;">✕</button>
-    </div>
-    <div id="ladderList" style="flex:1; overflow-y:auto; display:flex; flex-direction:column-reverse;"></div>
-  </aside>
+      <div id="teamsGrid"></div>
+    </section>
 
-  <!-- ========================================================
-       STAGE 5: TOP 3 PODIUM CEREMONY SCREEN
-       ======================================================== -->
-  <div id="podiumModal" class="hidden">
-    <h1 style="color:var(--gold); font-size:2.3rem; text-shadow:0 0 20px var(--gold-glow); text-transform:uppercase;">
-      🏆 TOP 3 ECE TOPNOTCHERS CROWNED!
-    </h1>
-    <p style="color:#E2E8F0; font-size:1.05rem; margin-top:0.4rem;">The Live Licensure Board Battle is Officially Concluded!</p>
-
-    <div class="podium-container">
-      <div class="podium-pillar rank-2">
-        <span style="font-size:1.4rem;">🥈</span>
-        <div id="podiumName2">2nd Place</div>
-        <div style="font-size:0.75rem; color:#334155;">Rank 2 Finalist</div>
-      </div>
-      <div class="podium-pillar rank-1">
-        <span style="font-size:1.8rem;">🥇</span>
-        <div id="podiumName1" style="font-size:1.1rem;">1st Place</div>
-        <div style="font-size:0.75rem; color:#78350F;">₱1,000,000 Top 1</div>
-      </div>
-      <div class="podium-pillar rank-3">
-        <span style="font-size:1.3rem;">🥉</span>
-        <div id="podiumName3">3rd Place</div>
-        <div style="font-size:0.75rem; color:#7C2D12;">Rank 3 Finalist</div>
-      </div>
-    </div>
-
-    <button class="btn-continue" style="max-width:320px;" onclick="location.reload()">Start New Live Battle Arena ↺</button>
+    <section id="winnerScreen" class="card hidden">
+      <h2>🏁 Game Finished</h2>
+      <h1 id="winnerText"></h1>
+      <div id="finalScores"></div>
+      <br>
+      <button type="button" onclick="location.reload()">Play Again</button>
+    </section>
   </div>
 
   <script>
-    /* ========================================================
-       100% PHILIPPINE DEPED & PRC CAREER RANK LADDER (15 TIERS)
-       ======================================================== */
-    const philippineRankLadder = [
-      { level: 1, prize: "₱1,000", title: "Early Childhood Pre-Service Intern (BECEd)", milestone: false },
-      { level: 2, prize: "₱2,000", title: "Child Development Worker / Para-Teacher", milestone: false },
-      { level: 3, prize: "₱3,000", title: "Kindergarten Teacher I (Entry-Level DepEd)", milestone: false },
-      { level: 4, prize: "₱5,000", title: "Teacher II (Kindergarten / Primary SG 12)", milestone: false },
-      { level: 5, prize: "₱10,000", title: "✨ SAFE HAVEN: Teacher III (Proficient ECE Teacher)", milestone: true },
-      { level: 6, prize: "₱20,000", title: "Teacher IV (Early Years Specialist EO 174)", milestone: false },
-      { level: 7, prize: "₱40,000", title: "Master Teacher I (Highly Proficient ECE)", milestone: false },
-      { level: 8, prize: "₱70,000", title: "Master Teacher II (Curriculum Innovator)", milestone: false },
-      { level: 9, prize: "₱100,000", title: "Master Teacher III / Kindergarten Head Teacher", milestone: false },
-      { level: 10, prize: "₱150,000", title: "✨ SAFE HAVEN: Child Development Center Principal I", milestone: true },
-      { level: 11, prize: "₱250,000", title: "Public Schools District Supervisor (PSDS - Early Years)", milestone: false },
-      { level: 12, prize: "₱400,000", title: "Schools Division Superintendent (SDS)", milestone: false },
-      { level: 13, prize: "₱600,000", title: "DepEd Regional Director / ECCD Council Officer", milestone: false },
-      { level: 14, prize: "₱800,000", title: "PRC Board Top 10 National Ranker", milestone: false },
-      { level: 15, prize: "₱1,000,000", title: "🏆 PRC NATIONAL RANK 1 BOARD TOPNOTCHER", milestone: true }
+    const questions = [
+      {
+        question: "What is the largest planet in our solar system?",
+        answers: ["Earth", "Jupiter", "Mars", "Saturn"],
+        correct: 1
+      },
+      {
+        question: "Which ocean is the largest?",
+        answers: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
+        correct: 2
+      },
+      {
+        question: "How many sides does a hexagon have?",
+        answers: ["Five", "Six", "Seven", "Eight"],
+        correct: 1
+      },
+      {
+        question: "What is the capital of the Philippines?",
+        answers: ["Cebu", "Davao", "Quezon City", "Manila"],
+        correct: 3
+      },
+      {
+        question: "Which part of a plant performs photosynthesis?",
+        answers: ["Roots", "Flowers", "Leaves", "Seeds"],
+        correct: 2
+      },
+      {
+        question: "What is 12 multiplied by 8?",
+        answers: ["88", "92", "96", "108"],
+        correct: 2
+      },
+      {
+        question: "Who wrote 'Florante at Laura'?",
+        answers: ["José Rizal", "Francisco Balagtas", "Andrés Bonifacio", "Nick Joaquin"],
+        correct: 1
+      },
+      {
+        question: "What gas do humans need to breathe?",
+        answers: ["Oxygen", "Hydrogen", "Nitrogen", "Helium"],
+        correct: 0
+      }
     ];
 
-    /* High-resolution photography mapped to early childhood and SDG themes */
-    const domainPhotos = {
-      poverty: {
-        url: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 1: Inclusive access ensuring children are never excluded by economic standing"
-      },
-      nutrition: {
-        url: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 2: Cultivating healthy food choices and proper eating habits in early childhood"
-      },
-      health: {
-        url: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 3: Fostering physical well-being, mental health, and hygiene routines in young learners"
-      },
-      education: {
-        url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 4: Inclusive, developmentally appropriate, and meaningful learning experiences for every child"
-      },
-      gender: {
-        url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 5: Equal participation, expression, and developmental opportunities for boys and girls"
-      },
-      water: {
-        url: "https://images.unsplash.com/photo-1584634731339-252c581abfc5?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 6: Proper handwashing technique and responsible water conservation habits"
-      },
-      energy: {
-        url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 7: Introducing energy-saving habits, such as switching off unnecessary classroom lights"
-      },
-      skills: {
-        url: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 8 & 9: Foundational communication, cooperation, creativity, and hands-on innovation"
-      },
-      equality: {
-        url: "https://images.unsplash.com/photo-1536640712-4d4c36ff0e4e?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 10: Embracing diverse backgrounds and abilities so every child feels accepted and valued"
-      },
-      environment: {
-        url: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80",
-        caption: "SDGs 11, 12, 13: Caring for surroundings, recycling, and active environmental stewardship"
-      },
-      nature: {
-        url: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80",
-        caption: "SDGs 14 & 15: Protecting aquatic life, trees, plants, animals, and terrestrial ecosystems"
-      },
-      peace: {
-        url: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 16: Cultivating kindness, honesty, fairness, and peaceful classroom conflict resolution"
-      },
-      partnership: {
-        url: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80",
-        caption: "SDG 17: Cohesive cooperation among teachers, parents, schools, government, and community"
+    let teams = [];
+    let currentQuestion = 0;
+    let timer;
+    let timeRemaining = 30;
+    let revealed = false;
+
+    const teamInputs = document.getElementById("teamInputs");
+
+    function createTeamInput(name = "") {
+      const index = teamInputs.children.length + 1;
+      const row = document.createElement("div");
+      row.className = "team-input";
+      row.innerHTML = `
+        <input type="text" placeholder="Team ${index} name" value="${name}">
+        <button type="button">Remove</button>
+      `;
+
+      row.querySelector("button").onclick = () => {
+        row.remove();
+      };
+
+      teamInputs.appendChild(row);
+    }
+
+    createTeamInput("Team 1");
+    createTeamInput("Team 2");
+    createTeamInput("Team 3");
+
+    document.getElementById("addTeamButton").onclick = () => {
+      if (teamInputs.children.length < 8) {
+        createTeamInput();
+      } else {
+        alert("Maximum of 8 teams.");
       }
     };
 
-    /* ========================================================
-       QUESTION REPOSITORIES FOCUSED ON SDGS IN ECE
-       ======================================================== */
-    // Track 1: Foundations across the 17 SDGs in Early Childhood
-    const profEdBank = [
-      {
-        stem: "In Early Childhood Education, how can teachers directly support SDG 1 (No Poverty)?",
-        choices: [
-          "By separating children into ability groups based on family income",
-          "By promoting equal access to learning opportunities and ensuring no child is excluded due to economic status",
-          "By requiring expensive preschool kits that disadvantaged parents must buy",
-          "By prioritizing learners whose parents can sponsor classroom renovations"
-        ],
-        ans: 1,
-        concept: "SDG 1: No Poverty",
-        photoKey: "poverty",
-        rationale: "In ECE, our primary response to SDG 1 is promoting equal access to early learning and ensuring that no child is marginalized or excluded because of their family's economic situation."
-      },
-      {
-        stem: "An early childhood teacher teaches children about healthy food choices and nutritious eating habits during snack time. Which SDG is being advanced?",
-        choices: [
-          "SDG 2: Zero Hunger",
-          "SDG 9: Industry, Innovation, and Infrastructure",
-          "SDG 7: Affordable and Clean Energy",
-          "SDG 14: Life Below Water"
-        ],
-        ans: 0,
-        concept: "SDG 2: Zero Hunger",
-        photoKey: "nutrition",
-        rationale: "SDG 2 (Zero Hunger) is addressed in early childhood classrooms by promoting proper nutrition, discussing healthy foods, and instilling nutritious dietary habits from an early age."
-      },
-      {
-        stem: "Promoting physical health, mental well-being, personal hygiene, and healthy daily routines among preschoolers is the cornerstone of which Sustainable Development Goal?",
-        choices: [
-          "SDG 1: No Poverty",
-          "SDG 3: Good Health and Well-Being",
-          "SDG 8: Decent Work and Economic Growth",
-          "SDG 11: Sustainable Cities and Communities"
-        ],
-        ans: 1,
-        concept: "SDG 3: Good Health and Well-Being",
-        photoKey: "health",
-        rationale: "SDG 3 focuses on Good Health and Well-Being. In ECE, this is practiced daily through physical motor play, supporting socio-emotional mental health, and teaching personal hygiene."
-      },
-      {
-        stem: "Why is SDG 4 (Quality Education) considered directly connected to the early childhood educator's profession?",
-        choices: [
-          "It mandates giving standardized paper-and-pencil tests to three-year-olds",
-          "It requires children to memorize high-school level formulas before kindergarten",
-          "It calls for providing inclusive, meaningful, and developmentally appropriate learning experiences for every child",
-          "It obligates early childhood centers to operate strictly as commercial businesses"
-        ],
-        ans: 2,
-        concept: "SDG 4: Quality Education",
-        photoKey: "education",
-        rationale: "SDG 4 is the heart of the teaching profession. For young learners, it requires delivering inclusive, meaningful, play-based, and developmentally appropriate learning experiences (DAP)."
-      },
-      {
-        stem: "Teacher Ana ensures that both boys and girls have equal opportunities to participate in block-building, express their thoughts, and lead songs. Which SDG is demonstrated?",
-        choices: [
-          "SDG 5: Gender Equality",
-          "SDG 7: Affordable and Clean Energy",
-          "SDG 12: Responsible Consumption",
-          "SDG 15: Life on Land"
-        ],
-        ans: 0,
-        concept: "SDG 5: Gender Equality",
-        photoKey: "gender",
-        rationale: "SDG 5 (Gender Equality) in ECE means dismantling rigid gender stereotypes by providing boys and girls equal opportunities to speak, lead, explore all learning centers, and develop their abilities."
-      },
-      {
-        stem: "Teaching preschool children proper handwashing steps and responsible, non-wasteful use of faucet water directly targets which goal?",
-        choices: [
-          "SDG 6: Clean Water and Sanitation",
-          "SDG 1: No Poverty",
-          "SDG 8: Decent Work and Economic Growth",
-          "SDG 16: Peace, Justice, and Strong Institutions"
-        ],
-        ans: 0,
-        concept: "SDG 6: Clean Water and Sanitation",
-        photoKey: "water",
-        rationale: "SDG 6 is practically introduced in early years through consistent hand hygiene before meals and after toileting, as well as instilling respect for clean water conservation."
-      },
-      {
-        stem: "When a kindergarten teacher appoints a classroom 'Energy Helper' to switch off lights and electric fans when leaving for the playground, which SDG is taught?",
-        choices: [
-          "SDG 4: Quality Education",
-          "SDG 7: Affordable and Clean Energy",
-          "SDG 10: Reduced Inequalities",
-          "SDG 14: Life Below Water"
-        ],
-        ans: 1,
-        concept: "SDG 7: Affordable and Clean Energy",
-        photoKey: "energy",
-        rationale: "Even at an early age, simple energy-saving habits like turning off unnecessary lights and equipment lay the foundational values for SDG 7 (Affordable and Clean Energy)."
-      },
-      {
-        stem: "How does early childhood education contribute to SDG 8 (Decent Work and Economic Growth)?",
-        choices: [
-          "By employing preschoolers in after-school factory tasks",
-          "By developing foundational abilities such as communication, cooperation, creativity, and problem-solving",
-          "By teaching four-year-olds complex stock market trading",
-          "By requiring early graduation into the labor force"
-        ],
-        ans: 1,
-        concept: "SDG 8: Decent Work and Economic Growth",
-        photoKey: "skills",
-        rationale: "ECE builds the long-term human foundation for future economic productivity by nurturing executive functioning, teamwork, creative problem-solving, and communication skills."
-      },
-      {
-        stem: "Allowing young children to explore materials freely, conduct simple experiments, invent constructions, and test hands-on solutions directly supports:",
-        choices: [
-          "SDG 2: Zero Hunger",
-          "SDG 6: Clean Water and Sanitation",
-          "SDG 9: Industry, Innovation, and Infrastructure",
-          "SDG 16: Peace, Justice, and Strong Institutions"
-        ],
-        ans: 2,
-        concept: "SDG 9: Industry, Innovation, and Infrastructure",
-        photoKey: "skills",
-        rationale: "SDG 9 encourages innovation and creative problem-solving. In early childhood, this thrives through open-ended exploration, sensory experiments, and hands-on tinker activities."
-      },
-      {
-        stem: "Which classroom practice aligns with SDG 10 (Reduced Inequalities)?",
-        choices: [
-          "Excluding children with physical disabilities from group playtime",
-          "Welcoming and embracing children from diverse socio-cultural backgrounds and diverse abilities so that all feel valued",
-          "Giving privileges only to children whose families speak the dominant language",
-          "Highlighting socio-economic disparities during parent assemblies"
-        ],
-        ans: 1,
-        concept: "SDG 10: Reduced Inequalities",
-        photoKey: "equality",
-        rationale: "SDG 10 reminds early childhood educators to embrace inclusive education, respecting children of all ethnicities, dialects, backgrounds, and varying developmental needs."
-      },
-      {
-        stem: "Teaching children to take care of classroom learning spaces, respect public playgrounds, and pick up litter contributes to:",
-        choices: [
-          "SDG 11: Sustainable Cities and Communities",
-          "SDG 5: Gender Equality",
-          "SDG 1: No Poverty",
-          "SDG 7: Affordable and Clean Energy"
-        ],
-        ans: 0,
-        concept: "SDG 11: Sustainable Cities and Communities",
-        photoKey: "environment",
-        rationale: "SDG 11 involves respecting shared spaces and public environments. Young learners practice this by tidying up learning centers and taking pride in their school community."
-      },
-      {
-        stem: "Introducing art activities that utilize recycled bottle caps, cardboard boxes, and scrap paper instead of buying plastic craft items embodies which SDG?",
-        choices: [
-          "SDG 3: Good Health and Well-Being",
-          "SDG 12: Responsible Consumption and Production",
-          "SDG 8: Decent Work and Economic Growth",
-          "SDG 4: Quality Education"
-        ],
-        ans: 1,
-        concept: "SDG 12: Responsible Consumption and Production",
-        photoKey: "environment",
-        rationale: "SDG 12 is realized through the 3Rs (Reduce, Reuse, Recycle) in the preschool classroom, helping children value repurposed materials and avoid unnecessary waste."
-      },
-      {
-        stem: "Developing environmental awareness by guiding children to care for nature, avoid throwing trash into canals, and learn how trees produce fresh air addresses:",
-        choices: [
-          "SDG 13: Climate Action",
-          "SDG 2: Zero Hunger",
-          "SDG 9: Industry, Innovation, and Infrastructure",
-          "SDG 5: Gender Equality"
-        ],
-        ans: 0,
-        concept: "SDG 13: Climate Action",
-        photoKey: "environment",
-        rationale: "SDG 13 (Climate Action) begins in early childhood by awakening wonder and stewardship toward nature, planting seeds, and learning that everyday habits affect the living planet."
-      },
-      {
-        stem: "Teaching kindergarteners that plastic wrappers thrown on the ground can wash into rivers and harm turtles and fishes aligns directly with which pair of ecological SDGs?",
-        choices: [
-          "SDG 1 & SDG 2",
-          "SDG 14 (Life Below Water) and SDG 15 (Life on Land)",
-          "SDG 6 & SDG 7",
-          "SDG 8 & SDG 9"
-        ],
-        ans: 1,
-        concept: "SDGs 14 & 15: Ecological Life",
-        photoKey: "nature",
-        rationale: "SDG 14 (Life Below Water) protects oceans, rivers, and aquatic animals, while SDG 15 (Life on Land) teaches respect for trees, plants, insects, and terrestrial habitats."
-      },
-      {
-        stem: "A preschool teacher guides two toddlers who are disputing over a toy to express their feelings calmly and take turns. Which SDG does this peaceful conflict resolution model?",
-        choices: [
-          "SDG 7: Affordable and Clean Energy",
-          "SDG 16: Peace, Justice, and Strong Institutions",
-          "SDG 12: Responsible Consumption",
-          "SDG 2: Zero Hunger"
-        ],
-        ans: 1,
-        concept: "SDG 16: Peace & Justice",
-        photoKey: "peace",
-        rationale: "SDG 16 promotes peaceful societies. Early childhood classrooms lay this moral groundwork through honesty, fairness, kindness, empathy, and constructive conflict resolution."
+    document.getElementById("startButton").onclick = () => {
+      teams = [...teamInputs.queryElements || []];
+
+      teams = [...teamInputs.querySelectorAll("input")]
+        .map((input, index) => ({
+          name: input.value.trim() || `Team ${index + 1}`,
+          score: 0,
+          answer: null,
+          locked: false
+        }))
+        .filter(team => team.name);
+
+      if (teams.length < 2) {
+        alert("Please enter at least two teams.");
+        return;
       }
-    ];
 
-    // Track 2: The Priority Triad (SDGs 3, 4, 5) & ECE Pedagogical Implementation
-    const genEdBank = [
-      {
-        stem: "Among the 17 SDGs, which three goals have the strongest, most direct everyday relationship to Early Childhood Education?",
-        choices: [
-          "SDG 7 (Energy), SDG 9 (Industry), and SDG 11 (Cities)",
-          "SDG 3 (Good Health and Well-Being), SDG 4 (Quality Education), and SDG 5 (Gender Equality)",
-          "SDG 1 (No Poverty), SDG 8 (Decent Work), and SDG 12 (Consumption)",
-          "SDG 13 (Climate), SDG 14 (Water), and SDG 15 (Land)"
-        ],
-        ans: 1,
-        concept: "Priority Triad in ECE",
-        photoKey: "education",
-        rationale: "While all 17 SDGs connect to early learning, the pedagogical foundation of ECE focuses especially on SDG 3 (Health/Well-Being), SDG 4 (Quality Education), and SDG 5 (Gender Equality)."
-      },
-      {
-        stem: "Under SDG 3 (Good Health and Well-Being), why is nurturing emotional well-being just as vital as physical checkups for young children?",
-        choices: [
-          "Because brain architecture and early learning are intrinsically intertwined with emotional safety and secure attachments",
-          "Because emotional health guarantees immediate fluency in reading",
-          "Because preschool centers can eliminate all outdoor motor activities",
-          "Because children must learn to suppress their sadness at all costs"
-        ],
-        ans: 0,
-        concept: "SDG 3: Health & Well-Being",
-        photoKey: "health",
-        rationale: "SDG 3 embraces holistic well-being. Modern neurodevelopment proves that toxic stress impairs cognitive growth, making a emotionally safe and nurturing climate indispensable."
-      },
-      {
-        stem: "Which pedagogical practice best demonstrates SDG 4 (Quality Education) in a Kindergarten classroom?",
-        choices: [
-          "Forcing children to sit silently for 4 hours filling in photocopied worksheets",
-          "Play-based learning, inquiry corners, storytelling, and developmentally appropriate physical manipulation",
-          "Administering penalizing letter grades (A to F) to 4-year-olds",
-          "Excluding slow learners from circle time to maintain high class averages"
-        ],
-        ans: 1,
-        concept: "SDG 4: Quality Education",
-        photoKey: "education",
-        rationale: "Quality early education (SDG 4) is characterized by play-based, hands-on, and developmentally appropriate practices (DAP) that respect each child's individual pace."
-      },
-      {
-        stem: "When assigning classroom helper duties, Teacher Leo asks only boys to carry chairs and only girls to sweep the floor. Does this support SDG 5 (Gender Equality)?",
-        choices: [
-          "Yes, because physical strength is strictly biologically predetermined",
-          "No, because tasks should be offered equally without reinforcing restrictive gender roles or stereotypes",
-          "Yes, because it prepares children for historical societal duties",
-          "Yes, as long as the girls receive higher stickers"
-        ],
-        ans: 1,
-        concept: "SDG 5: Gender Equality",
-        photoKey: "gender",
-        rationale: "SDG 5 requires educators to avoid reinforcing gender bias. Both boys and girls should have equal chances to tidy, organize, lead line-ups, and engage in physical and nurturing tasks."
-      },
-      {
-        stem: "Achieving sustainable development in early childhood education requires active cooperation between teachers, parents, local barangay health units, and community leaders. Which SDG highlights this synergy?",
-        choices: [
-          "SDG 17: Partnerships for the Goals",
-          "SDG 4: Quality Education",
-          "SDG 8: Decent Work and Economic Growth",
-          "SDG 6: Clean Water and Sanitation"
-        ],
-        ans: 0,
-        concept: "SDG 17: Partnerships",
-        photoKey: "partnership",
-        rationale: "SDG 17 (Partnerships for the Goals) emphasizes that the holistic development of young children cannot occur in isolation—it demands robust collaboration among home, school, and community."
-      },
-      {
-        stem: "A school organizes a daily tooth-brushing and supervised soap handwashing routine after outdoor playtime. Which two SDGs are actively combined?",
-        choices: [
-          "SDG 3 (Good Health & Well-Being) and SDG 6 (Clean Water and Sanitation)",
-          "SDG 1 (No Poverty) and SDG 11 (Sustainable Cities)",
-          "SDG 7 (Clean Energy) and SDG 9 (Infrastructure)",
-          "SDG 14 (Life Below Water) and SDG 16 (Peace & Justice)"
-        ],
-        ans: 0,
-        concept: "SDGs 3 & 6: Health & Sanitation",
-        photoKey: "water",
-        rationale: "Supervised hygiene practices build individual wellness (SDG 3) while demonstrating the sanitary and responsible application of clean water (SDG 6)."
-      },
-      {
-        stem: "During dramatic socio-dramatic play, a boy chooses to play with dolls in the kitchen center. According to the principles of SDG 5, how should the teacher respond?",
-        choices: [
-          "Take the doll away and redirect him to the toy cars immediately",
-          "Encourage and support his nurturing play, validating that caregiving is a universal human skill for all genders",
-          "Call his parents to report non-conforming behavior",
-          "Remind the class that only girls are allowed in the home living corner"
-        ],
-        ans: 1,
-        concept: "SDG 5: Gender Equality",
-        photoKey: "gender",
-        rationale: "In ECE, SDG 5 promotes inclusive play where children freely choose roles—such as caregiving, building, or cooking—without facing ridicule or gender-based restrictions."
-      },
-      {
-        stem: "When early childhood centers welcome children with developmental delays into inclusive regular classrooms with differentiated support, they are fulfilling:",
-        choices: [
-          "SDG 4 (Quality Education) and SDG 10 (Reduced Inequalities)",
-          "SDG 7 (Affordable Energy)",
-          "SDG 12 (Responsible Consumption)",
-          "SDG 14 (Life Below Water)"
-        ],
-        ans: 0,
-        concept: "SDGs 4 & 10: Inclusive Education",
-        photoKey: "equality",
-        rationale: "Inclusive education provides quality early learning for all children (SDG 4) while dismantling discriminatory barriers based on physical or cognitive ability (SDG 10)."
-      },
-      {
-        stem: "How does conducting regular feeding programs and teaching nutrition in child development centers connect SDG 1, SDG 2, and SDG 3?",
-        choices: [
-          "They only serve as promotional opportunities for political candidates",
-          "They reduce poverty-related hunger barriers, nourish the physical brain, and foster positive growth and well-being",
-          "They replace the need for academic learning completely",
-          "They are unrelated to early childhood development"
-        ],
-        ans: 1,
-        concept: "SDGs 1, 2, 3: Holistic Nourishment",
-        photoKey: "nutrition",
-        rationale: "Nutrition (SDG 2) breaks the cycle of economic deprivation (SDG 1) and directly fuels physiological, neurological, and emotional well-being (SDG 3)."
-      },
-      {
-        stem: "Preschoolers planting tomato seedlings in school pots and learning to water them daily helps foster an early connection with:",
-        choices: [
-          "SDG 15: Life on Land",
-          "SDG 9: Industry and Infrastructure",
-          "SDG 8: Decent Work",
-          "SDG 1: No Poverty"
-        ],
-        ans: 0,
-        concept: "SDG 15: Life on Land",
-        photoKey: "nature",
-        rationale: "Gardening activities teach young children empathy and care toward living plants, soil ecosystems, and biodiversity (SDG 15: Life on Land)."
-      },
-      {
-        stem: "A teacher sets up a 'Peace Table' where children take turns holding a 'talking stone' to solve playground misunderstandings. This reinforces:",
-        choices: [
-          "SDG 16: Peace, Justice, and Strong Institutions",
-          "SDG 7: Clean Energy",
-          "SDG 14: Life Below Water",
-          "SDG 11: Sustainable Cities"
-        ],
-        ans: 0,
-        concept: "SDG 16: Peaceful Classrooms",
-        photoKey: "peace",
-        rationale: "A Peace Table teaches respectful dialogue, emotional regulation, and fair turn-taking, forming early seeds for justice and strong communal harmony (SDG 16)."
-      },
-      {
-        stem: "Which of the following is an example of SDG 12 (Responsible Consumption) inside an early childhood learning environment?",
-        choices: [
-          "Using disposable styrofoam plates every single day for snacks",
-          "Repurposing plastic egg cartons for sorting counters and recycling cardboard for puppet theater",
-          "Buying single-use plastic toys that break after one day",
-          "Discarding unused clean paper straight into the burn bin"
-        ],
-        ans: 1,
-        concept: "SDG 12: Responsible Consumption",
-        photoKey: "environment",
-        rationale: "Reusing clean household materials for manipulatives models responsible consumption and demonstrates resourcefulness to young learners."
-      },
-      {
-        stem: "Developing a young child's foundational ability to communicate, share materials, and cooperate in small groups sets the stage for which long-term goal?",
-        choices: [
-          "SDG 8: Decent Work and Economic Growth",
-          "SDG 14: Life Below Water",
-          "SDG 6: Clean Water and Sanitation",
-          "SDG 7: Affordable Energy"
-        ],
-        ans: 0,
-        concept: "SDG 8: Foundational Competencies",
-        photoKey: "skills",
-        rationale: "Social-emotional competence, collaboration, and verbal clarity built during early childhood are core foundational capacities for lifelong professional and economic participation (SDG 8)."
-      },
-      {
-        stem: "Why are parental involvement and home-school partnerships essential in achieving SDG 4 in Early Childhood?",
-        choices: [
-          "Because parents can do all the teacher's grading and administrative paperwork",
-          "Because learning in early childhood is continuous; consistency between home and school reinforces positive developmental outcomes",
-          "Because parents must be charged daily entrance fees",
-          "Because early education only takes place at home, never in school"
-        ],
-        ans: 1,
-        concept: "SDG 4 & 17: School-Home Synergy",
-        photoKey: "partnership",
-        rationale: "Young children thrive when the home and learning center form a coherent partnership (SDG 17), providing consistent emotional security and developmental continuity (SDG 4)."
-      },
-      {
-        stem: "What is the ultimate takeaway of connecting the 17 Sustainable Development Goals to Early Childhood Education?",
-        choices: [
-          "The SDGs are strictly for high-level political delegates and have no place in preschool",
-          "Even the simplest classroom routines, activities, and values in early childhood actively shape responsible, empathetic global citizens",
-          "Preschoolers should only memorize the goal numbers without practical application",
-          "The goals only apply to elementary and high school curricula"
-        ],
-        ans: 1,
-        concept: "SDGs in ECE Philosophy",
-        photoKey: "education",
-        rationale: "As highlighted in the lecture, even simple classroom practices—sharing, handwashing, recycling, respect, and inclusive play—lay the foundational bedrock for all 17 Sustainable Development Goals."
-      }
-    ];
+      document.getElementById("setupScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      showQuestion();
+    };
 
-    /* ========================================================
-       STATE, MULTIPLAYER SYNC & LOGIC
-       ======================================================== */
-    const myPlayerId = "player_" + Math.random().toString(36).substring(2, 9);
-    let playerName = "Teacher Joy";
-    let selectedCategory = "profed";
-    let currentTierIndex = 0;
-    let activeQuestion = null;
-    let isChoiceLocked = false;
-    let top3Winners = [];
+    function showQuestion() {
+      revealed = false;
+      timeRemaining = Number(document.getElementById("timeLimit").value) || 30;
 
-    const realPeers = new Map();
-    const artificialBots = [
-      { id: "bot_1", name: "Teacher Santos", tier: 0, isCrowned: false, isBot: true },
-      { id: "bot_2", name: "Teacher Dela Cruz", tier: 0, isCrowned: false, isBot: true },
-      { id: "bot_3", name: "Teacher Reyes", tier: 0, isCrowned: false, isBot: true }
-    ];
-
-    let channel = null;
-    try {
-      channel = new BroadcastChannel("topnotcher_simultaneous_arena");
-      channel.onmessage = handleBroadcastMessage;
-    } catch (e) {}
-
-    /* ========================================================
-       CINEMATIC THRILL MUSIC ENGINE (WEB AUDIO API SYNTH)
-       ======================================================== */
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const speechSynth = window.speechSynthesis;
-    let isLobbyAudioMuted = false;
-    let isInGameThrillMuted = false;
-    let lobbyMusicTimer = null;
-    let lobbyVoiceTimer = null;
-    let inGameThrillTimer = null;
-    let lobbyHasStarted = false;
-
-    function ensureLobbyAudioStarted() {
-      if (lobbyHasStarted || isLobbyAudioMuted) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      lobbyHasStarted = true;
-      startLobbyThrillMusic();
-      startLobbyVoiceLoop();
-    }
-
-    function toggleLobbyAudio(e) {
-      if (e) e.stopPropagation();
-      isLobbyAudioMuted = !isLobbyAudioMuted;
-      const btn = document.getElementById("btnAudioToggle");
-      const txt = document.getElementById("audioStatusText");
-
-      if (isLobbyAudioMuted) {
-        btn.textContent = "Unmute Audio";
-        txt.textContent = "🔇 Audio Muted";
-        stopLobbyMusicAndVoice();
-      } else {
-        btn.textContent = "Mute Audio";
-        txt.textContent = "🔊 Thrill Theme & Voice Active";
-        lobbyHasStarted = false;
-        ensureLobbyAudioStarted();
-      }
-    }
-
-    function selectCategory(cat, e) {
-      if (e) e.stopPropagation();
-      playTone(520, 0.1, "sine", 0.15);
-      selectedCategory = cat;
-      document.getElementById("catCardProfEd").classList.toggle("active", cat === "profed");
-      document.getElementById("catCardGenEd").classList.toggle("active", cat === "gened");
-    }
-
-    function startLobbyThrillMusic() {
-      if (isLobbyAudioMuted) return;
-      const bassNotes = [65.41, 65.41, 77.78, 65.41, 58.27, 65.41];
-      let step = 0;
-
-      lobbyMusicTimer = setInterval(() => {
-        if (isLobbyAudioMuted || !document.getElementById("introOverlay") || document.getElementById("introOverlay").classList.contains("hidden")) {
-          clearInterval(lobbyMusicTimer);
-          return;
-        }
-
-        const now = audioCtx.currentTime;
-        playHeartbeatSub(now, 55, 0.22);
-        if (step % 2 === 0) {
-          playHeartbeatSub(now + 0.2, 50, 0.16);
-        }
-
-        playClockTick(now + 0.45);
-
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(bassNotes[step % bassNotes.length], now);
-        g.gain.setValueAtTime(0.08, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-        osc.connect(g);
-        g.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.55);
-
-        step++;
-      }, 550);
-    }
-
-    function playHeartbeatSub(time, freq, gainVal) {
-      try {
-        const sub = audioCtx.createOscillator();
-        const subG = audioCtx.createGain();
-        sub.type = "sine";
-        sub.frequency.setValueAtTime(freq, time);
-        sub.frequency.exponentialRampToValueAtTime(35, time + 0.25);
-        subG.gain.setValueAtTime(gainVal, time);
-        subG.gain.exponentialRampToValueAtTime(0.001, time + 0.25);
-        sub.connect(subG);
-        subG.connect(audioCtx.destination);
-        sub.start(time);
-        sub.stop(time + 0.25);
-      } catch (e) {}
-    }
-
-    function playClockTick(time) {
-      try {
-        const tick = audioCtx.createOscillator();
-        const tickG = audioCtx.createGain();
-        tick.type = "triangle";
-        tick.frequency.setValueAtTime(1400, time);
-        tickG.gain.setValueAtTime(0.04, time);
-        tickG.gain.exponentialRampToValueAtTime(0.0001, time + 0.04);
-        tick.connect(tickG);
-        tickG.connect(audioCtx.destination);
-        tick.start(time);
-        tick.stop(time + 0.04);
-      } catch (e) {}
-    }
-
-    function startLobbyVoiceLoop() {
-      if (isLobbyAudioMuted) return;
-      
-      const utterPhrase = () => {
-        if (isLobbyAudioMuted || !document.getElementById("introOverlay") || document.getElementById("introOverlay").classList.contains("hidden")) return;
-        speechSynth.cancel();
-        const utterance = new SpeechSynthesisUtterance("Who wants to be a topnotcher in Early Childhood Education!");
-        utterance.rate = 1.0;
-        utterance.pitch = 1.15;
-        speechSynth.speak(utterance);
-      };
-
-      setTimeout(utterPhrase, 800);
-      lobbyVoiceTimer = setInterval(utterPhrase, 7000);
-    }
-
-    function stopLobbyMusicAndVoice() {
-      if (lobbyMusicTimer) clearInterval(lobbyMusicTimer);
-      if (lobbyVoiceTimer) clearInterval(lobbyVoiceTimer);
-      speechSynth.cancel();
-    }
-
-    function startInGameThrillEngine() {
-      if (isInGameThrillMuted) return;
-      if (inGameThrillTimer) clearInterval(inGameThrillTimer);
-
-      let step = 0;
-      const intervalMs = Math.max(380, 680 - (currentTierIndex * 20));
-
-      inGameThrillTimer = setInterval(() => {
-        if (isInGameThrillMuted || isChoiceLocked) return;
-
-        const now = audioCtx.currentTime;
-        playHeartbeatSub(now, 55, 0.16);
-        playHeartbeatSub(now + 0.18, 48, 0.12);
-        playClockTick(now + 0.35);
-
-        if (step % 4 === 0) {
-          playTone(130.81, 1.2, "sine", 0.04);
-        }
-        step++;
-      }, intervalMs);
-    }
-
-    function stopInGameThrillEngine() {
-      if (inGameThrillTimer) clearInterval(inGameThrillTimer);
-    }
-
-    function toggleInGameThrillMusic() {
-      isInGameThrillMuted = !isInGameThrillMuted;
-      const btn = document.getElementById("btnInGameSound");
-      if (isInGameThrillMuted) {
-        btn.textContent = "🔇 Thrill Music: OFF";
-        stopInGameThrillEngine();
-      } else {
-        btn.textContent = "🎵 Thrill Music: ON";
-        startInGameThrillEngine();
-      }
-    }
-
-    function playLockInRiser() {
-      const now = audioCtx.currentTime;
-      const riser = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      riser.type = "sawtooth";
-      riser.frequency.setValueAtTime(220, now);
-      riser.frequency.exponentialRampToValueAtTime(587.33, now + 1.1);
-
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
-
-      riser.connect(gain);
-      gain.connect(audioCtx.destination);
-      riser.start(now);
-      riser.stop(now + 1.1);
-    }
-
-    /* ========================================================
-       PEER DISCOVERY & DYNAMIC BOT TOGGLE
-       ======================================================== */
-    setInterval(() => {
-      const currentName = document.getElementById("playerNicknameInput").value.trim() || playerName;
-      broadcastMessage({
-        type: "HEARTBEAT",
-        id: myPlayerId,
-        name: currentName,
-        category: selectedCategory,
-        tier: currentTierIndex,
-        timestamp: Date.now()
+      teams.forEach(team => {
+        team.answer = null;
+        team.locked = false;
       });
 
-      const now = Date.now();
-      for (const [id, peer] of realPeers.entries()) {
-        if (now - peer.timestamp > 3500) {
-          realPeers.delete(id);
+      document.getElementById("progress").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+      document.getElementById("timer").textContent = timeRemaining;
+      document.getElementById("questionText").textContent =
+        questions[currentQuestion].question;
+
+      document.getElementById("revealButton").classList.remove("hidden");
+      document.getElementById("nextButton").classList.add("hidden");
+
+      renderAnswers();
+      renderTeams();
+
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeRemaining--;
+        document.getElementById("timer").textContent = timeRemaining;
+
+        if (timeRemaining <= 0) {
+          clearInterval(timer);
+          revealAnswer();
         }
-      }
-
-      updateLobbyPeerUI();
-      renderPhilippineLadder();
-    }, 1000);
-
-    function broadcastMessage(data) {
-      if (channel) channel.postMessage(data);
-      try {
-        localStorage.setItem("topnotcher_wire", JSON.stringify({ ...data, _rand: Math.random() }));
-      } catch (e) {}
+      }, 1000);
     }
 
-    window.addEventListener("storage", (e) => {
-      if (e.key === "topnotcher_wire" && e.newValue) {
-        try {
-          handleBroadcastMessage({ data: JSON.parse(e.newValue) });
-        } catch (err) {}
-      }
-    });
+    function renderAnswers() {
+      const container = document.getElementById("answers");
+      container.innerHTML = "";
 
-    function handleBroadcastMessage(event) {
-      const data = event.data;
-      if (!data || data.id === myPlayerId) return;
-
-      if (data.type === "HEARTBEAT" || data.type === "PROGRESS") {
-        realPeers.set(data.id, {
-          id: data.id,
-          name: data.name,
-          category: data.category,
-          tier: data.tier,
-          isCrowned: data.tier === 14,
-          timestamp: Date.now()
-        });
-
-        if (data.tier === 14) {
-          registerTop3Finish(data.name);
-        }
-      }
-
-      updateLobbyPeerUI();
-      renderPhilippineLadder();
-    }
-
-    function updateLobbyPeerUI() {
-      const ind = document.getElementById("peerCountIndicator");
-      const realCount = realPeers.size;
-
-      if (realCount > 0) {
-        const names = Array.from(realPeers.values()).map(p => p.name).join(", ");
-        ind.className = "peer-count-indicator multi";
-        ind.innerHTML = `👥 <strong>${realCount} Real Classmate(s) Online:</strong> ${names}<br><span style="font-size:0.75rem; color:#A7F3D0;">(Competing strictly with real teachers!)</span>`;
-      } else {
-        ind.className = "peer-count-indicator solo";
-        ind.innerHTML = `👤 <strong>Solo Player Detected.</strong><br><span style="font-size:0.75rem; color:#FDE68A;">(Simulated examinee bots will challenge you until a colleague joins)</span>`;
-      }
-    }
-
-    function getActiveOpponents() {
-      if (realPeers.size > 0) {
-        return Array.from(realPeers.values());
-      }
-      return artificialBots;
-    }
-
-    /* ========================================================
-       GAME ARENA FLOW & CATEGORY HOOK
-       ======================================================== */
-    function startTopnotcherBattle() {
-      const input = document.getElementById("playerNicknameInput").value.trim();
-      if (input) playerName = input;
-
-      stopLobbyMusicAndVoice();
-      playGrandEntryFanfare();
-
-      document.getElementById("introOverlay").classList.add("hidden");
-      currentTierIndex = 0;
-      renderPhilippineLadder();
-      loadTierQuestion();
-
-      startInGameThrillEngine();
-      startArtificialBotLoop();
-    }
-
-    function playGrandEntryFanfare() {
-      const now = audioCtx.currentTime;
-      [130.81, 164.81, 196.00, 261.63, 329.63].forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
-        gain.gain.setValueAtTime(0.18, now + idx * 0.1);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.1);
-        osc.stop(now + 2.8);
+      questions[currentQuestion].answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+        container.appendChild(button);
       });
     }
 
-    function renderPhilippineLadder() {
-      const list = document.getElementById("ladderList");
-      if (!list) return;
+    function renderTeams() {
+      const grid = document.getElementById("teamsGrid");
+      grid.innerHTML = "";
 
-      const opponents = getActiveOpponents();
+      teams.forEach((team, teamIndex) => {
+        const card = document.createElement("div");
+        card.className = "team-card";
+        card.dataset.team = teamIndex;
 
-      list.innerHTML = philippineRankLadder.map((item, idx) => {
-        const oppsHere = opponents.filter(o => o.tier === idx).map(o => o.name);
-        return `
-          <div class="ladder-item ${item.milestone ? 'milestone' : ''} ${idx === currentTierIndex ? 'active' : ''} ${idx < currentTierIndex ? 'cleared' : ''}">
-            <span>${item.level}. ${item.title}</span>
-            <div style="display:flex; align-items:center;">
-              ${oppsHere.length > 0 ? `<span class="ladder-opponents-tag">${oppsHere.join(', ')}</span>` : ''}
-              <span style="margin-left:8px;">${item.prize}</span>
-            </div>
+        let answerButtons = "";
+
+        if (!revealed) {
+          answerButtons = questions[currentQuestion].answers.map((answer, answerIndex) => `
+            <button
+              type="button"
+              class="answer-choice"
+              data-team="${teamIndex}"
+              data-answer="${answerIndex}">
+              ${String.fromCharCode(65 + answerIndex)}
+            </button>
+          `).join("");
+        }
+
+        card.innerHTML = `
+          <h3>${team.name}</h3>
+          <div class="score">${team.score}</div>
+          <p>${team.locked ? "Answer locked" : "Choose an answer"}</p>
+          <div style="display:flex; gap:6px; justify-content:center;">
+            ${answerButtons}
           </div>
         `;
-      }).join('');
 
-      renderLiveTrackHUD();
-    }
-
-    function renderLiveTrackHUD() {
-      const container = document.getElementById("liveRaceAvatars");
-      if (!container) return;
-
-      const myTierData = philippineRankLadder[currentTierIndex];
-      const opponents = getActiveOpponents();
-      const hasRealOpponents = realPeers.size > 0;
-
-      let html = `
-        <div class="racer-pill you">
-          <span>👑 YOU (${playerName}):</span>
-          <strong>${myTierData ? myTierData.prize : '₱0'}</strong>
-        </div>
-      `;
-
-      opponents.forEach(o => {
-        const oTier = philippineRankLadder[o.tier];
-        const pillClass = o.isCrowned ? 'crowned' : (hasRealOpponents ? 'real' : 'bot');
-        html += `
-          <div class="racer-pill ${pillClass}">
-            <span>${o.isCrowned ? '🏆' : (hasRealOpponents ? '👤' : '🤖')} ${o.name}:</span>
-            <span>${oTier ? oTier.prize : '₱0'}</span>
-          </div>
-        `;
+        grid.appendChild(card);
       });
 
-      container.innerHTML = html;
-    }
+      document.querySelectorAll(".answer-choice").forEach(button => {
+        button.onclick = () => {
+          const teamIndex = Number(button.dataset.team);
+          const answerIndex = Number(button.dataset.answer);
+          const team = teams[teamIndex];
 
-    function getActiveQuestionBank() {
-      return (selectedCategory === "gened") ? genEdBank : profEdBank;
-    }
+          if (team.locked) return;
 
-    function loadTierQuestion() {
-      isChoiceLocked = false;
-      const bank = getActiveQuestionBank();
-      activeQuestion = bank[currentTierIndex % bank.length];
-      const tier = philippineRankLadder[currentTierIndex];
-
-      const trackTitle = (selectedCategory === "gened") ? "SDGs 3, 4, 5 Triad Focus" : "17 SDGs Early Childhood Track";
-      document.getElementById("rankBadge").innerHTML = `
-        RANK TIER ${tier.level} OF 15 &bull; <strong style="color:#FFF;">${tier.prize}</strong> (${trackTitle})
-      `;
-
-      document.getElementById("questionStem").textContent = activeQuestion.stem;
-
-      for (let i = 0; i < 4; i++) {
-        const btn = document.getElementById(`btnChoice${i}`);
-        btn.className = "choice-btn";
-        btn.disabled = false;
-        document.getElementById(`labelChoice${i}`).textContent = activeQuestion.choices[i];
-      }
-
-      renderPhilippineLadder();
-      startInGameThrillEngine();
-    }
-
-    function chooseAnswer(idx) {
-      if (isChoiceLocked) return;
-      isChoiceLocked = true;
-      playTone(440, 0.25, "triangle", 0.15);
-
-      playLockInRiser();
-
-      const btn = document.getElementById(`btnChoice${idx}`);
-      btn.classList.add("selected");
-
-      setTimeout(() => {
-        const isRight = (idx === activeQuestion.ans);
-        btn.classList.remove("selected");
-
-        if (isRight) {
-          btn.classList.add("correct");
-          playTone(523.25, 0.15, "triangle", 0.2);
-          setTimeout(() => playTone(659.25, 0.15, "triangle", 0.2), 120);
-          setTimeout(() => playTone(783.99, 0.45, "triangle", 0.25), 240);
-        } else {
-          btn.classList.add("wrong");
-          document.getElementById(`btnChoice${activeQuestion.ans}`).classList.add("correct");
-          playTone(180, 0.6, "sawtooth", 0.3);
-        }
-
-        setTimeout(() => showExplanationModal(isRight), 900);
-      }, 1200);
-    }
-
-    function showExplanationModal(isRight) {
-      stopInGameThrillEngine();
-      const modal = document.getElementById("explanationModal");
-      const tier = philippineRankLadder[currentTierIndex];
-      const photo = domainPhotos[activeQuestion.photoKey] || domainPhotos.education;
-
-      const pill = document.getElementById("explanationOutcomePill");
-      pill.style.background = isRight ? "#065F46" : "#7F1D1D";
-      pill.style.color = isRight ? "#34D399" : "#F87171";
-      pill.textContent = isRight ? "✓ CORRECT RANK PROMOTION" : "✕ FAILED ATTEMPT";
-
-      document.getElementById("explanationPrizeWon").textContent = isRight ? `${tier.prize} REACHED` : "SAFE HAVEN FALLBACK";
-      document.getElementById("explanationPhoto").src = photo.url;
-      document.getElementById("explanationPhotoCaption").textContent = photo.caption;
-      document.getElementById("explanationConceptTag").textContent = `ECE Domain: ${activeQuestion.concept}`;
-      
-      document.getElementById("explanationText").innerHTML = `
-        <p><strong>Correct Answer:</strong> ${activeQuestion.choices[activeQuestion.ans]}</p>
-        <p style="margin-top:0.6rem;"><strong>💡 ECE Pedagogical Rationalization:</strong><br>${activeQuestion.rationale}</p>
-      `;
-
-      const nextBtn = document.getElementById("btnModalNext");
-      if (isRight) {
-        if (currentTierIndex === 14) {
-          registerTop3Finish(playerName);
-          nextBtn.textContent = "🏆 CLAIM NATIONAL TOP 1 TOPNOTCHER CROWN!";
-          nextBtn.onclick = () => { closeModal(); checkGamePodiumEnd(); };
-        } else {
-          nextBtn.textContent = `Advance to Tier ${currentTierIndex + 2} (${philippineRankLadder[currentTierIndex + 1].prize}) →`;
-          nextBtn.onclick = () => {
-            closeModal();
-            currentTierIndex++;
-            broadcastProgress();
-            loadTierQuestion();
-          };
-        }
-      } else {
-        nextBtn.textContent = `Continue from Safe Haven ↺`;
-        nextBtn.onclick = () => {
-          closeModal();
-          currentTierIndex = (currentTierIndex >= 10) ? 9 : (currentTierIndex >= 5 ? 4 : 0);
-          broadcastProgress();
-          loadTierQuestion();
+          team.answer = answerIndex;
+          team.locked = true;
+          renderTeams();
         };
-      }
-
-      modal.classList.remove("hidden");
-      startExplanationVoice();
+      });
     }
 
-    function closeModal() {
-      speechSynth.cancel();
-      document.getElementById("explanationModal").classList.add("hidden");
-    }
+    document.getElementById("revealButton").onclick = revealAnswer;
 
-    function startExplanationVoice() {
-      speechSynth.cancel();
-      const txt = `The correct answer is: ${activeQuestion.choices[activeQuestion.ans]}. ${activeQuestion.rationale}`;
-      const utterance = new SpeechSynthesisUtterance(txt);
-      utterance.rate = 0.95;
-      utterance.onend = () => {
-        document.getElementById("btnToggleSpeech").textContent = "▶ Replay";
-      };
-      speechSynth.speak(utterance);
-      document.getElementById("btnToggleSpeech").textContent = "⏹ Stop Voice";
-    }
+    function revealAnswer() {
+      if (revealed) return;
 
-    function toggleAudioNarration() {
-      if (speechSynth.speaking) {
-        speechSynth.cancel();
-        document.getElementById("btnToggleSpeech").textContent = "▶ Listen";
-      } else {
-        startExplanationVoice();
-      }
-    }
+      revealed = true;
+      clearInterval(timer);
 
-    function startArtificialBotLoop() {
-      setInterval(() => {
-        if (realPeers.size > 0 || top3Winners.length >= 3) return;
+      const correct = questions[currentQuestion].correct;
 
-        const bot = artificialBots[Math.floor(Math.random() * artificialBots.length)];
-        if (!bot.isCrowned && bot.tier < 14) {
-          if (Math.random() < 0.75) {
-            bot.tier++;
-            if (bot.tier === 14) {
-              bot.isCrowned = true;
-              registerTop3Finish(bot.name);
-            }
-            renderPhilippineLadder();
-          }
+      teams.forEach(team => {
+        if (team.answer === correct) {
+          team.score += 1;
         }
-      }, 5500);
-    }
-
-    function broadcastProgress() {
-      broadcastMessage({
-        type: "PROGRESS",
-        id: myPlayerId,
-        name: playerName,
-        category: selectedCategory,
-        tier: currentTierIndex,
-        timestamp: Date.now()
       });
-      renderPhilippineLadder();
-    }
 
-    function registerTop3Finish(name) {
-      if (top3Winners.includes(name)) return;
-      top3Winners.push(name);
-
-      if (top3Winners.length === 1) {
-        alert(`🚨 FIRST PLACE: ${name} HAS CLINCHED ₱1,000,000 & RANK 1! 2 PODIUM SPOTS REMAIN!`);
-      } else if (top3Winners.length === 2) {
-        alert(`🚨 SECOND PLACE: ${name} HAS TAKEN 2ND PLACE! ONLY 1 TOPNOTCHER SPOT LEFT!`);
-      } else if (top3Winners.length >= 3) {
-        triggerGrandPodiumCeremony();
-      }
-    }
-
-    function checkGamePodiumEnd() {
-      if (top3Winners.length >= 3 || top3Winners.includes(playerName)) {
-        triggerGrandPodiumCeremony();
-      }
-    }
-
-    function triggerGrandPodiumCeremony() {
-      stopInGameThrillEngine();
-      while (top3Winners.length < 3) {
-        top3Winners.push("Examinee " + (top3Winners.length + 1));
-      }
-
-      document.getElementById("podiumName1").textContent = top3Winners[0];
-      document.getElementById("podiumName2").textContent = top3Winners[1];
-      document.getElementById("podiumName3").textContent = top3Winners[2];
-
-      document.getElementById("podiumModal").classList.remove("hidden");
-      launchConfetti();
-    }
-
-    function launchConfetti() {
-      const canvas = document.getElementById("confettiCanvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const pieces = Array.from({ length: 140 }).map(() => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height - canvas.height,
-        color: ['#FFD700', '#10B981', '#34D399', '#60A5FA'][Math.floor(Math.random() * 4)],
-        size: Math.random() * 8 + 4,
-        speed: Math.random() * 4 + 2
-      }));
-
-      function anim() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.y += p.speed;
-          if (p.y > canvas.height) p.y = -10;
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size);
-        });
-        requestAnimationFrame(anim);
-      }
-      anim();
-    }
-
-    function playTone(freq, dur, type = "sine", gain = 0.2) {
-      try {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = type;
-        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        g.gain.setValueAtTime(gain, audioCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        o.connect(g);
-        g.connect(audioCtx.destination);
-        o.start();
-        o.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
-    }
-
-    /* LIFELINES */
-    function use5050() {
-      playTone(700, 0.2);
-      document.getElementById("life5050").disabled = true;
-      const wrongs = [0, 1, 2, 3].filter(i => i !== activeQuestion.ans);
-      wrongs.sort(() => 0.5 - Math.random()).slice(0, 2).forEach(i => {
-        document.getElementById(`btnChoice${i}`).classList.add("eliminated");
+      document.querySelectorAll(".answer").forEach((answer, index) => {
+        if (index === correct) {
+          answer.classList.add("correct-answer");
+        } else if (teams.some(team => team.answer === index)) {
+          answer.classList.add("wrong-answer");
+        }
       });
+
+      const grid = document.getElementById("teamsGrid");
+      grid.innerHTML = "";
+
+      teams.forEach(team => {
+        const card = document.createElement("div");
+
+        if (team.answer === correct) {
+          card.className = "team-card correct";
+        } else if (team.answer !== null) {
+          card.className = "team-card wrong";
+        } else {
+          card.className = "team-card";
+        }
+
+        let answerText = "No answer";
+        if (team.answer !== null) {
+          answerText =
+            `${String.fromCharCode(65 + team.answer)}. ` +
+            questions[currentQuestion].answers[team.answer];
+        }
+
+        card.innerHTML = `
+          <h3>${team.name}</h3>
+          <div class="score">${team.score}</div>
+          <p>${answerText}</p>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById("revealButton").classList.add("hidden");
+      document.getElementById("nextButton").classList.remove("hidden");
     }
 
-    function useAskEcho() {
-      playTone(850, 0.25);
-      document.getElementById("lifeEcho").disabled = true;
-      alert(`🤖 Master ECE Mentor says: "Reflect on how ${activeQuestion.concept} connects to classroom practices and child development. Be mindful of choice ${activeQuestion.choices[(activeQuestion.ans + 1) % 4]}!"`);
-    }
+    document.getElementById("nextButton").onclick = () => {
+      currentQuestion++;
 
-    function useAudiencePoll() {
-      playTone(900, 0.25);
-      document.getElementById("lifePoll").disabled = true;
-      alert(`👥 PRC ECE Panel Survey:\n\nChoice A: ${activeQuestion.ans === 0 ? '68%' : '10%'}\nChoice B: ${activeQuestion.ans === 1 ? '68%' : '12%'}\nChoice C: ${activeQuestion.ans === 2 ? '68%' : '11%'}\nChoice D: ${activeQuestion.ans === 3 ? '68%' : '9%'}`);
-    }
+      if (currentQuestion >= questions.length) {
+        showWinner();
+      } else {
+        showQuestion();
+      }
+    };
 
-    function toggleLadder() {
-      document.getElementById("ladderDrawer").classList.toggle("open");
+    function showWinner() {
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("winnerScreen").classList.remove("hidden");
+
+      const sortedTeams = [...teams].sort((a, b) => b.score - a.score);
+      const winner = sortedTeams[0];
+
+      document.getElementById("winnerText").textContent =
+        `The winner is ${winner.name} with ${winner.score} points!`;
+
+      document.getElementById("finalScores").innerHTML =
+        sortedTeams
+          .map(team => `<p>${team.name}: ${team.score} points</p>`)
+          .join("");
     }
   </script>
 </body>
